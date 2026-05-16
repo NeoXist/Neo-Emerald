@@ -52,10 +52,9 @@ SINGLE_BATTLE_TEST("Aura Wheel changes type depending on Morpeko's form")
 
 SINGLE_BATTLE_TEST("Aura Wheel can be used by Pokémon transformed into Morpeko")
 {
-    KNOWN_FAILING; // Aura Wheel for some reason isn't used by the opponent?
     GIVEN {
-        PLAYER(SPECIES_MORPEKO) { Ability(ABILITY_HUNGER_SWITCH); }
-        OPPONENT(SPECIES_DITTO) { Ability(ABILITY_IMPOSTER); }
+        PLAYER(SPECIES_MORPEKO) { Moves(MOVE_AURA_WHEEL, MOVE_CELEBRATE); Ability(ABILITY_HUNGER_SWITCH); }
+        OPPONENT(SPECIES_DITTO) { Moves(MOVE_AURA_WHEEL, MOVE_CELEBRATE); Ability(ABILITY_IMPOSTER); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_AURA_WHEEL); }
     } SCENE {
@@ -76,7 +75,7 @@ SINGLE_BATTLE_TEST("Aura Wheel can be turned into a Normal-type move after Morpe
         OPPONENT(SPECIES_DUSKULL);
     } WHEN {
         if (hangryMode)
-            TURN { }
+            TURN {}
         TURN { MOVE(opponent, MOVE_ENTRAINMENT); }
         TURN { MOVE(player, MOVE_AURA_WHEEL); SWITCH(opponent, 1); }
     } SCENE {
