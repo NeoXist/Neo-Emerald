@@ -56,13 +56,8 @@ SINGLE_BATTLE_TEST("Poison Touch applies between multi-hit move hits")
         ASSUME(IsMultiHitMove(MOVE_ARM_THRUST));
         ASSUME(MoveMakesContact(MOVE_ARM_THRUST));
         ASSUME(gItemsInfo[ITEM_PECHA_BERRY].holdEffect == HOLD_EFFECT_CURE_PSN);
-<<<<<<< HEAD
         PLAYER(SPECIES_GRIMER) { Ability(ABILITY_NOXIOUS); }
         OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_PECHA_BERRY); };
-=======
-        PLAYER(SPECIES_GRIMER) { Ability(ABILITY_POISON_TOUCH); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_PECHA_BERRY); }
->>>>>>> 6798f72e037d4af6d1a797835f3f3f11591f8c1c
     } WHEN {
         TURN { MOVE(player, MOVE_ARM_THRUST); }
     } SCENE {
