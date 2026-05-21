@@ -1333,6 +1333,14 @@ static const u16 sLilligantFormSpeciesIdTable[] = {
 };
 #endif //P_FAMILY_PETILIL
 
+#if P_FAMILY_PIDOVE
+static const u16 sUnfezantFormSpeciesIdTable[] = {
+    SPECIES_UNFEZANT_M,
+    SPECIES_UNFEZANT_F,
+    FORM_SPECIES_END,
+};
+#endif //P_FAMILY_PIDOVE
+
 #if P_FAMILY_BASCULIN
 static const u16 sBasculinFormSpeciesIdTable[] = {
     SPECIES_BASCULIN_RED_STRIPED,
@@ -1652,9 +1660,11 @@ static const u16 sVivillonFormSpeciesIdTable[] = {
 
 #if P_FAMILY_LITLEO
 static const u16 sPyroarFormSpeciesIdTable[] = {
-    SPECIES_PYROAR,
+    SPECIES_PYROAR_M,
+    SPECIES_PYROAR_F,
 #if P_GEN_9_MEGA_EVOLUTIONS
-    SPECIES_PYROAR_MEGA,
+    SPECIES_PYROAR_M_MEGA,
+    SPECIES_PYROAR_F_MEGA,
 #endif
     FORM_SPECIES_END,
 };
@@ -2163,16 +2173,16 @@ static const u16 sCoalossalFormSpeciesIdTable[] = {
 #if P_FAMILY_APPLIN
 static const u16 sFlappleFormSpeciesIdTable[] = {
     SPECIES_FLAPPLE,
-#if P_GIGANTAMAX_FORMS
-    SPECIES_FLAPPLE_GMAX,
+#if P_GEN_9_MEGA_EVOLUTIONS
+    SPECIES_FLAPPLE_MEGA,
 #endif
     FORM_SPECIES_END,
 };
 
 static const u16 sAppletunFormSpeciesIdTable[] = {
     SPECIES_APPLETUN,
-#if P_GIGANTAMAX_FORMS
-    SPECIES_APPLETUN_GMAX,
+#if P_GEN_9_MEGA_EVOLUTIONS
+    SPECIES_APPLETUN_MEGA,
 #endif
     FORM_SPECIES_END,
 };

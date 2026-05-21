@@ -1258,13 +1258,23 @@ static const struct FormChange sGreninjaBattleBondFormChangeTable[] =
 #endif //P_FAMILY_FROAKIE
 
 #if P_FAMILY_LITLEO
-static const struct FormChange sPyroarFormChangeTable[] =
+static const struct FormChange sPyroarMFormChangeTable[] =
 {
 #if P_GEN_9_MEGA_EVOLUTIONS
-    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,    SPECIES_PYROAR_MEGA, ITEM_PYROARITE},
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,    SPECIES_PYROAR_M_MEGA, ITEM_PYROARITE},
 #endif
-    {FORM_CHANGE_FAINT,                         SPECIES_PYROAR},
-    {FORM_CHANGE_END_BATTLE,                    SPECIES_PYROAR},
+    {FORM_CHANGE_FAINT,                         SPECIES_PYROAR_M},
+    {FORM_CHANGE_END_BATTLE,                    SPECIES_PYROAR_M},
+    {FORM_CHANGE_TERMINATOR},
+};
+
+static const struct FormChange sPyroarFFormChangeTable[] =
+{
+#if P_GEN_9_MEGA_EVOLUTIONS
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,    SPECIES_PYROAR_F_MEGA, ITEM_PYROARITE},
+#endif
+    {FORM_CHANGE_FAINT,                         SPECIES_PYROAR_F},
+    {FORM_CHANGE_END_BATTLE,                    SPECIES_PYROAR_F},
     {FORM_CHANGE_TERMINATOR},
 };
 #endif //P_FAMILY_LITLEO
@@ -1806,8 +1816,8 @@ static const struct FormChange sCoalossalFormChangeTable[] =
 #if P_FAMILY_APPLIN
 static const struct FormChange sFlappleFormChangeTable[] =
 {
-#if P_GIGANTAMAX_FORMS
-    {FORM_CHANGE_BATTLE_GIGANTAMAX, SPECIES_FLAPPLE_GMAX},
+#if P_GEN_9_MEGA_EVOLUTIONS
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,    SPECIES_FLAPPLE_MEGA, ITEM_FLAPPLEITE},
 #endif
     {FORM_CHANGE_FAINT,             SPECIES_FLAPPLE},
     {FORM_CHANGE_END_BATTLE,        SPECIES_FLAPPLE},
@@ -1816,8 +1826,8 @@ static const struct FormChange sFlappleFormChangeTable[] =
 
 static const struct FormChange sAppletunFormChangeTable[] =
 {
-#if P_GIGANTAMAX_FORMS
-    {FORM_CHANGE_BATTLE_GIGANTAMAX, SPECIES_APPLETUN_GMAX},
+#if P_GEN_9_MEGA_EVOLUTIONS
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,    SPECIES_APPLETUN_MEGA, ITEM_APPLETUNITE},
 #endif
     {FORM_CHANGE_FAINT,             SPECIES_APPLETUN},
     {FORM_CHANGE_END_BATTLE,        SPECIES_APPLETUN},

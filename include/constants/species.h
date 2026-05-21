@@ -538,7 +538,8 @@
 #define SPECIES_MUSHARNA                                518
 #define SPECIES_PIDOVE                                  519
 #define SPECIES_TRANQUILL                               520
-#define SPECIES_UNFEZANT                                521
+#define SPECIES_UNFEZANT                                SPECIES_UNFEZANT_M
+#define SPECIES_UNFEZANT_M                              521
 #define SPECIES_BLITZLE                                 522
 #define SPECIES_ZEBSTRIKA                               523
 #define SPECIES_ROGGENROLA                              524
@@ -697,7 +698,8 @@
 #define SPECIES_VIVILLON                                SPECIES_VIVILLON_ICY_SNOW
 #define SPECIES_VIVILLON_ICY_SNOW                       666
 #define SPECIES_LITLEO                                  667
-#define SPECIES_PYROAR                                  668
+#define SPECIES_PYROAR                                  SPECIES_PYROAR_M
+#define SPECIES_PYROAR_M                                668
 #define SPECIES_FLABEBE                                 SPECIES_FLABEBE_RED
 #define SPECIES_FLABEBE_RED                             669
 #define SPECIES_FLOETTE                                 SPECIES_FLOETTE_RED
@@ -1619,8 +1621,10 @@
 #define SPECIES_ORBEETLE_GMAX                           1507
 #define SPECIES_DREDNAW_GMAX                            1508
 #define SPECIES_COALOSSAL_GMAX                          1509
-#define SPECIES_FLAPPLE_GMAX                            1510
-#define SPECIES_APPLETUN_GMAX                           1511
+#define SPECIES_FLAPPLE_MEGA                            1510
+#define SPECIES_FLAPPLE_GMAX                            SPECIES_FLAPPLE_MEGA
+#define SPECIES_APPLETUN_MEGA                           1511
+#define SPECIES_APPLETUN_GMAX                           SPECIES_APPLETUN_MEGA
 #define SPECIES_SANDACONDA_GMAX                         1512
 #define SPECIES_TOXTRICITY_AMPED_MEGA                   1513
 #define SPECIES_TOXTRICITY_LOW_KEY_MEGA                 1514
@@ -1655,7 +1659,8 @@
 #define SPECIES_CHESNAUGHT_MEGA                         1538
 #define SPECIES_DELPHOX_MEGA                            1539
 #define SPECIES_GRENINJA_MEGA                           1540
-#define SPECIES_PYROAR_MEGA                             1541
+#define SPECIES_PYROAR_MEGA                             SPECIES_PYROAR_M_MEGA
+#define SPECIES_PYROAR_M_MEGA                           1541
 #define SPECIES_MALAMAR_MEGA                            1542
 #define SPECIES_DRAGALGE_MEGA                           1543
 #define SPECIES_HAWLUCHA_MEGA                           1544
@@ -1687,6 +1692,9 @@
 #define SPECIES_TATSUGIRI_DROOPY_MEGA                   1570
 #define SPECIES_TATSUGIRI_STRETCHY_MEGA                 1571
 #define SPECIES_GLIMMORA_MEGA                           1572
+#define SPECIES_UNFEZANT_F                              1573
+#define SPECIES_PYROAR_F                                1574
+#define SPECIES_PYROAR_F_MEGA                           1575
 
 // Custom Pokémon
 #define SPECIES_BRAWYENA                                1524

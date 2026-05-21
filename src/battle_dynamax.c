@@ -54,8 +54,6 @@ static const struct GMaxMove sGMaxMoveTable[] =
     {SPECIES_ORBEETLE_GMAX,                   TYPE_PSYCHIC,    MOVE_G_MAX_GRAVITAS},
     {SPECIES_DREDNAW_GMAX,                    TYPE_WATER,      MOVE_G_MAX_STONESURGE},
     {SPECIES_COALOSSAL_GMAX,                  TYPE_ROCK,       MOVE_G_MAX_VOLCALITH},
-    {SPECIES_FLAPPLE_GMAX,                    TYPE_GRASS,      MOVE_G_MAX_TARTNESS},
-    {SPECIES_APPLETUN_GMAX,                   TYPE_GRASS,      MOVE_G_MAX_SWEETNESS},
     {SPECIES_SANDACONDA_GMAX,                 TYPE_GROUND,     MOVE_G_MAX_SANDBLAST},
     // {SPECIES_TOXTRICITY_AMPED_MEGA,           TYPE_ELECTRIC,   MOVE_G_MAX_STUN_SHOCK}, // Converted to Mega Evolution
     // {SPECIES_TOXTRICITY_LOW_KEY_MEGA,         TYPE_ELECTRIC,   MOVE_G_MAX_STUN_SHOCK}, // Converted to Mega Evolution

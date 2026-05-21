@@ -355,7 +355,7 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .baseSpeed     = 73,
         .baseSpAttack  = 90,
         .baseSpDefense = 70,
-        .types = MON_TYPES(TYPE_FIRE),
+        .types = MON_TYPES(TYPE_FIRE, TYPE_PSYCHIC),
         .catchRate = 45,
         .expYield = 143,
         .evYield_SpAttack = 2,
@@ -494,7 +494,7 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .baseHP        = 75,
         .baseAttack    = 69,
         .baseDefense   = 72,
-        .baseSpeed     = 134,
+        .baseSpeed     = 135,
         .baseSpAttack  = 159,
         .baseSpDefense = 125,
         .types = MON_TYPES(TYPE_FIRE, TYPE_PSYCHIC),
@@ -506,7 +506,7 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
-        .abilities = { ABILITY_BLAZE, ABILITY_NONE, ABILITY_MAGICIAN },
+        .abilities = { ABILITY_LEVITATE, ABILITY_LEVITATE, ABILITY_LEVITATE },
         .bodyColor = BODY_COLOR_RED,
         .speciesName = _("Delphox"),
     #if P_MODIFIED_MEGA_CRIES
@@ -1085,10 +1085,10 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
 #if P_FAMILY_FLETCHLING
     [SPECIES_FLETCHLING] =
     {
-        .baseHP        = 45,
+        .baseHP        = 50,
         .baseAttack    = 50,
         .baseDefense   = 43,
-        .baseSpeed     = 62,
+        .baseSpeed     = 65,
         .baseSpAttack  = 40,
         .baseSpDefense = 38,
         .types = MON_TYPES(TYPE_NORMAL, TYPE_FLYING),
@@ -1731,10 +1731,10 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
     [SPECIES_LITLEO] =
     {
         .baseHP        = 62,
-        .baseAttack    = 50,
+        .baseAttack    = 68,
         .baseDefense   = 58,
         .baseSpeed     = 72,
-        .baseSpAttack  = 73,
+        .baseSpAttack  = 68,
         .baseSpDefense = 54,
         .types = MON_TYPES(TYPE_FIRE, TYPE_NORMAL),
         .catchRate = 220,
@@ -1745,7 +1745,7 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
-        .abilities = { ABILITY_PROWESS, ABILITY_RATTLED, ABILITY_UNNERVE },
+        .abilities = { ABILITY_RIVALRY, ABILITY_RATTLED, ABILITY_UNNERVE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Litleo"),
         .cryId = CRY_LITLEO,
@@ -1754,10 +1754,9 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .height = 6,
         .weight = 135,
         .description = COMPOUND_STRING(
-            "They set off on their own from their pride\n"
-            "and live by themselves to become stronger.\n"
-            "These hot-blooded Pokémon are quick\n"
-            "to start a fight."),
+            "The females of a pride work together to\n"
+            "bring down pray. It's thanks to them.\n"
+            "that their pride doesn't starve."),
         .pokemonScale = 422,
         .pokemonOffset = 12,
         .trainerScale = 256,
@@ -1794,27 +1793,28 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .levelUpLearnset = sLitleoLevelUpLearnset,
         .teachableLearnset = sLitleoTeachableLearnset,
         .eggMoveLearnset = sLitleoEggMoveLearnset,
-        .evolutions = EVOLUTION({EVO_LEVEL, 35, SPECIES_PYROAR}),
+        .evolutions = EVOLUTION({EVO_LEVEL, 35, SPECIES_PYROAR_M, CONDITIONS({IF_GENDER, MON_MALE})},
+                                {EVO_LEVEL, 35, SPECIES_PYROAR_F, CONDITIONS({IF_GENDER, MON_FEMALE})}),
     },
 
-    [SPECIES_PYROAR] =
+    [SPECIES_PYROAR_M] =
     {
         .baseHP        = 86,
-        .baseAttack    = 68,
-        .baseDefense   = 77,
+        .baseAttack    = 114,
+        .baseDefense   = 72,
         .baseSpeed     = 114,
-        .baseSpAttack  = 114,
-        .baseSpDefense = 66,
+        .baseSpAttack  = 68,
+        .baseSpDefense = 71,
         .types = MON_TYPES(TYPE_FIRE, TYPE_NORMAL),
         .catchRate = 65,
         .expYield = 177,
         .evYield_SpAttack = 2,
-        .genderRatio = PERCENT_FEMALE(87.5),
+        .genderRatio = MON_MALE,
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
-        .abilities = { ABILITY_PROWESS, ABILITY_MAJESTIC, ABILITY_UNNERVE },
+        .abilities = { ABILITY_RIVALRY, ABILITY_MAJESTIC, ABILITY_MOXIE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Pyroar"),
         .cryId = CRY_PYROAR,
@@ -1823,10 +1823,9 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .height = 15,
         .weight = 815,
         .description = COMPOUND_STRING(
-            "The male with the largest mane of fire\n"
-            "is the leader of the pride. The females\n"
-            "protect the pride's cubs. They viciously\n"
-            "threaten any challenger."),
+            "The mane of a male Pyroar heats up to over\n"
+            "2000 degrees Celsius during battle.\n"
+            "Merely approaching it will cause severe burns."),
         .pokemonScale = 268,
         .pokemonOffset = 2,
         .trainerScale = 271,
@@ -1847,14 +1846,6 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .shinyPalette = gMonShinyPalette_Pyroar,
         .iconSprite = gMonIcon_Pyroar,
         .iconPalIndex = 2,
-#if P_GENDER_DIFFERENCES
-        .frontPicFemale = gMonFrontPic_PyroarF,
-        .frontPicSizeFemale = MON_COORDS_SIZE(64, 64),
-        .backPicFemale = gMonBackPic_PyroarF,
-        .backPicSizeFemale = MON_COORDS_SIZE(64, 64),
-        .iconSpriteFemale = gMonIcon_PyroarF,
-        .iconPalIndexFemale = 2,
-#endif //P_GENDER_DIFFERENCES
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(-2, 11, SHADOW_SIZE_XL_BATTLE_ONLY)
         FOOTPRINT(Pyroar)
@@ -1867,7 +1858,65 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
             gOverworldPalette_Pyroar,
             gShinyOverworldPalette_Pyroar
         )
-        OVERWORLD_FEMALE(
+        .levelUpLearnset = sPyroarLevelUpLearnset,
+        .teachableLearnset = sPyroarMTeachableLearnset,
+        .formSpeciesIdTable = sPyroarFormSpeciesIdTable,
+        .formChangeTable = sPyroarMFormChangeTable,
+    },
+
+    [SPECIES_PYROAR_F] =
+    {
+        .baseHP        = 86,
+        .baseAttack    = 68,
+        .baseDefense   = 77,
+        .baseSpeed     = 114,
+        .baseSpAttack  = 114,
+        .baseSpDefense = 66,
+        .types = MON_TYPES(TYPE_FIRE, TYPE_NORMAL),
+        .catchRate = 65,
+        .expYield = 177,
+        .evYield_SpAttack = 2,
+        .genderRatio = MON_FEMALE,
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_RIVALRY, ABILITY_INTIMIDATE, ABILITY_PROWESS },
+        .bodyColor = BODY_COLOR_BROWN,
+        .speciesName = _("Pyroar"),
+        .cryId = CRY_PYROAR,
+        .natDexNum = NATIONAL_DEX_PYROAR,
+        .categoryName = _("Royal"),
+        .height = 15,
+        .weight = 815,
+        .description = COMPOUND_STRING(
+            "The females protect the pride's cubs.\n"
+            "They viciously threaten any challenger\n"
+            "that approaches their young."),
+        .pokemonScale = 268,
+        .pokemonOffset = 2,
+        .trainerScale = 271,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_PyroarF,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 0,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 45),
+            ANIMCMD_FRAME(0, 5),
+        ),
+        .frontAnimId = ANIM_V_SHAKE,
+        .backPic = gMonBackPic_PyroarF,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 3,
+        .backAnimId = BACK_ANIM_H_STRETCH,
+        .palette = gMonPalette_Pyroar,
+        .shinyPalette = gMonShinyPalette_Pyroar,
+        .iconSprite = gMonIcon_PyroarF,
+        .iconPalIndex = 2,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(-2, 11, SHADOW_SIZE_XL_BATTLE_ONLY)
+        FOOTPRINT(Pyroar)
+        OVERWORLD(
             sPicTable_PyroarF,
             SIZE_32x32,
             SHADOW_SIZE_M,
@@ -1875,30 +1924,30 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
             sAnimTable_Following
         )
         .levelUpLearnset = sPyroarLevelUpLearnset,
-        .teachableLearnset = sPyroarTeachableLearnset,
+        .teachableLearnset = sPyroarFTeachableLearnset,
         .formSpeciesIdTable = sPyroarFormSpeciesIdTable,
-        .formChangeTable = sPyroarFormChangeTable,
+        .formChangeTable = sPyroarFFormChangeTable,
     },
 
 #if P_GEN_9_MEGA_EVOLUTIONS
-    [SPECIES_PYROAR_MEGA] =
+    [SPECIES_PYROAR_M_MEGA] =
     {
         .baseHP        = 86,
-        .baseAttack    = 88,
-        .baseDefense   = 92,
-        .baseSpeed     = 126,
-        .baseSpAttack  = 129,
-        .baseSpDefense = 86,
+        .baseAttack    = 140,
+        .baseDefense   = 82,
+        .baseSpeed     = 140,
+        .baseSpAttack  = 68,
+        .baseSpDefense = 109,
         .types = MON_TYPES(TYPE_FIRE, TYPE_NORMAL),
         .catchRate = 65,
         .expYield = 177,
         .evYield_SpAttack = 2,
-        .genderRatio = PERCENT_FEMALE(87.5),
+        .genderRatio = MON_MALE,
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
-        .abilities = { ABILITY_RIVALRY, ABILITY_UNNERVE, ABILITY_MOXIE },
+        .abilities = { ABILITY_MOXIE, ABILITY_MOXIE, ABILITY_MOXIE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Pyroar"),
     #if P_MODIFIED_MEGA_CRIES
@@ -1912,7 +1961,7 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .weight = 933,
         .description = COMPOUND_STRING(
             "This Pokémon spews flames hotter\n"
-            "than 18,000 degrees Fahrenheit.\n"
+            "than 10,000 degrees Celsius.\n"
             "It swings around its grand, blazing\n"
             "mane as it protects its allies."),
         .frontPic = gMonFrontPic_PyroarMega,
@@ -1933,9 +1982,66 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         SHADOW(-1, 12, SHADOW_SIZE_L)
         .isMegaEvolution = TRUE,
         .levelUpLearnset = sPyroarLevelUpLearnset,
-        .teachableLearnset = sPyroarTeachableLearnset,
+        .teachableLearnset = sPyroarMTeachableLearnset,
         .formSpeciesIdTable = sPyroarFormSpeciesIdTable,
-        .formChangeTable = sPyroarFormChangeTable,
+        .formChangeTable = sPyroarMFormChangeTable,
+    },
+
+    [SPECIES_PYROAR_F_MEGA] =
+    {
+        .baseHP        = 86,
+        .baseAttack    = 68,
+        .baseDefense   = 115,
+        .baseSpeed     = 140,
+        .baseSpAttack  = 140,
+        .baseSpDefense = 76,
+        .types = MON_TYPES(TYPE_FIRE, TYPE_NORMAL),
+        .catchRate = 65,
+        .expYield = 177,
+        .evYield_SpAttack = 2,
+        .genderRatio = MON_FEMALE,
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_PROWESS, ABILITY_PROWESS, ABILITY_PROWESS },
+        .bodyColor = BODY_COLOR_BROWN,
+        .speciesName = _("Pyroar"),
+    #if P_MODIFIED_MEGA_CRIES
+        .cryId = CRY_PYROAR_MEGA,
+    #else
+        .cryId = CRY_PYROAR,
+    #endif // P_MODIFIED_MEGA_CRIES
+        .natDexNum = NATIONAL_DEX_PYROAR,
+        .categoryName = _("Royal"),
+        .height = 15,
+        .weight = 933,
+        .description = COMPOUND_STRING(
+            "This Pokémon spews flames hotter\n"
+            "than 10,000 degrees Celsiust.\n"
+            "It swings around its grand, blazing\n"
+            "mane as it protects its allies."),
+        .frontPic = gMonFrontPic_PyroarMega,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 0,
+        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
+        //.frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
+        .backPic = gMonBackPic_PyroarMega,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 6,
+        //.backAnimId = BACK_ANIM_NONE,
+        .palette = gMonPalette_PyroarMega,
+        .shinyPalette = gMonShinyPalette_PyroarMega,
+        .iconSprite = gMonIcon_PyroarMega,
+        .iconPalIndex = 2,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        FOOTPRINT(Pyroar)
+        SHADOW(-1, 12, SHADOW_SIZE_L)
+        .isMegaEvolution = TRUE,
+        .levelUpLearnset = sPyroarLevelUpLearnset,
+        .teachableLearnset = sPyroarFTeachableLearnset,
+        .formSpeciesIdTable = sPyroarFormSpeciesIdTable,
+        .formChangeTable = sPyroarFFormChangeTable,
     },
 #endif //P_GEN_9_MEGA_EVOLUTIONS
 #endif //P_FAMILY_LITLEO
@@ -2361,8 +2467,8 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
 #if P_FAMILY_SKIDDO
     [SPECIES_SKIDDO] =
     {
-        .baseHP        = 66,
-        .baseAttack    = 65,
+        .baseHP        = 76,
+        .baseAttack    = 75,
         .baseDefense   = 48,
         .baseSpeed     = 52,
         .baseSpAttack  = 62,
@@ -2794,12 +2900,12 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
 
     [SPECIES_MEOWSTIC_M] =
     {
-        .baseHP        = 74,
+        .baseHP        = 84,
         .baseAttack    = 48,
         .baseDefense   = 76,
         .baseSpeed     = 104,
         .baseSpAttack  = 83,
-        .baseSpDefense = 81,
+        .baseSpDefense = 101,
         .types = MON_TYPES(TYPE_PSYCHIC),
         .catchRate = 75,
         .expYield = 163,
@@ -2809,7 +2915,7 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
-        .abilities = { ABILITY_KEEN_EYE, ABILITY_INFILTRATOR, ABILITY_PRANKSTER },
+        .abilities = { ABILITY_SCREEN_CLEANER, ABILITY_INFILTRATOR, ABILITY_PRANKSTER },
         .bodyColor = BODY_COLOR_BLUE,
         .speciesName = _("Meowstic"),
         .cryId = CRY_MEOWSTIC,
@@ -2859,11 +2965,11 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
 
     [SPECIES_MEOWSTIC_F] =
     {
-        .baseHP        = 74,
+        .baseHP        = 84,
         .baseAttack    = 48,
         .baseDefense   = 76,
         .baseSpeed     = 104,
-        .baseSpAttack  = 83,
+        .baseSpAttack  = 103,
         .baseSpDefense = 81,
         .types = MON_TYPES(TYPE_PSYCHIC),
         .catchRate = 75,
@@ -2874,7 +2980,7 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
-        .abilities = { ABILITY_KEEN_EYE, ABILITY_INFILTRATOR, ABILITY_COMPETITIVE },
+        .abilities = { ABILITY_SCREEN_CLEANER, ABILITY_INFILTRATOR, ABILITY_COMPETITIVE },
         .bodyColor = BODY_COLOR_WHITE,
         .speciesName = _("Meowstic"),
         .cryId = CRY_MEOWSTIC,
@@ -2925,12 +3031,12 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
 #if P_GEN_9_MEGA_EVOLUTIONS
     [SPECIES_MEOWSTIC_M_MEGA] =
     {
-        .baseHP        = 74,
+        .baseHP        = 84,
         .baseAttack    = 48,
         .baseDefense   = 76,
         .baseSpeed     = 124,
-        .baseSpAttack  = 143,
-        .baseSpDefense = 101,
+        .baseSpAttack  = 153,
+        .baseSpDefense = 111,
         .types = MON_TYPES(TYPE_PSYCHIC),
         .catchRate = 75,
         .expYield = 163,
@@ -2940,7 +3046,7 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
-        .abilities = { ABILITY_KEEN_EYE, ABILITY_INFILTRATOR, ABILITY_PRANKSTER },
+        .abilities = { ABILITY_PSYCHIC_SURGE, ABILITY_PSYCHIC_SURGE, ABILITY_PSYCHIC_SURGE },
         .bodyColor = BODY_COLOR_BLUE,
         .speciesName = _("Meowstic"),
     #if P_MODIFIED_MEGA_CRIES
@@ -2983,12 +3089,12 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
     
     [SPECIES_MEOWSTIC_F_MEGA] =
     {
-        .baseHP        = 74,
+        .baseHP        = 84,
         .baseAttack    = 48,
         .baseDefense   = 76,
         .baseSpeed     = 124,
-        .baseSpAttack  = 143,
-        .baseSpDefense = 101,
+        .baseSpAttack  = 153,
+        .baseSpDefense = 111,
         .types = MON_TYPES(TYPE_PSYCHIC),
         .catchRate = 75,
         .expYield = 163,
@@ -2998,7 +3104,7 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
-        .abilities = { ABILITY_KEEN_EYE, ABILITY_INFILTRATOR, ABILITY_COMPETITIVE },
+        .abilities = { ABILITY_PSYCHIC_SURGE, ABILITY_PSYCHIC_SURGE, ABILITY_PSYCHIC_SURGE },
         .bodyColor = BODY_COLOR_WHITE,
         .speciesName = _("Meowstic"),
     #if P_MODIFIED_MEGA_CRIES
@@ -3331,11 +3437,11 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
 #if P_FAMILY_SPRITZEE
     [SPECIES_SPRITZEE] =
     {
-        .baseHP        = 78,
+        .baseHP        = 88,
         .baseAttack    = 52,
         .baseDefense   = 60,
         .baseSpeed     = 23,
-        .baseSpAttack  = 63,
+        .baseSpAttack  = 73,
         .baseSpDefense = 65,
         .types = MON_TYPES(TYPE_FAIRY),
         .catchRate = 200,
@@ -3346,7 +3452,7 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FAIRY),
-        .abilities = { ABILITY_HEALER, ABILITY_NONE, ABILITY_AROMA_VEIL },
+        .abilities = { ABILITY_HEALER, ABILITY_ANALYTIC, ABILITY_AROMA_VEIL },
         .bodyColor = BODY_COLOR_PINK,
         .speciesName = _("Spritzee"),
         .cryId = CRY_SPRITZEE,
@@ -3405,12 +3511,12 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
 
     [SPECIES_AROMATISSE] =
     {
-        .baseHP        = 101,
+        .baseHP        = 111,
         .baseAttack    = 72,
-        .baseDefense   = 72,
+        .baseDefense   = 82,
         .baseSpeed     = 29,
-        .baseSpAttack  = 99,
-        .baseSpDefense = 89,
+        .baseSpAttack  = 119,
+        .baseSpDefense = 99,
         .types = MON_TYPES(TYPE_FAIRY),
         .catchRate = 140,
         .expYield = 162,
@@ -3420,7 +3526,7 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FAIRY),
-        .abilities = { ABILITY_HEALER, ABILITY_NONE, ABILITY_AROMA_VEIL },
+        .abilities = { ABILITY_TRIAGE, ABILITY_ANALYTIC, ABILITY_AROMA_VEIL },
         .bodyColor = BODY_COLOR_PINK,
         .speciesName = _("Aromatisse"),
         .cryId = CRY_AROMATISSE,
@@ -3618,12 +3724,12 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
 #if P_FAMILY_INKAY
     [SPECIES_INKAY] =
     {
-        .baseHP        = 53,
-        .baseAttack    = 54,
-        .baseDefense   = 53,
+        .baseHP        = 63,
+        .baseAttack    = 60,
+        .baseDefense   = 63,
         .baseSpeed     = 45,
         .baseSpAttack  = 37,
-        .baseSpDefense = 46,
+        .baseSpDefense = 56,
         .types = MON_TYPES(TYPE_DARK, TYPE_PSYCHIC),
         .catchRate = 190,
         .expYield = 58,
@@ -3690,7 +3796,7 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
     [SPECIES_MALAMAR] =
     {
         .baseHP        = 96,
-        .baseAttack    = 92,
+        .baseAttack    = 100,
         .baseDefense   = 98,
         .baseSpeed     = 73,
         .baseSpAttack  = 68,
@@ -3760,12 +3866,12 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
 #if P_GEN_9_MEGA_EVOLUTIONS
     [SPECIES_MALAMAR_MEGA] =
     {
-        .baseHP        = 86,
-        .baseAttack    = 102,
-        .baseDefense   = 88,
-        .baseSpeed     = 88,
-        .baseSpAttack  = 98,
-        .baseSpDefense = 120,
+        .baseHP        = 96,
+        .baseAttack    = 140,
+        .baseDefense   = 98,
+        .baseSpeed     = 103,
+        .baseSpAttack  = 68,
+        .baseSpDefense = 125,
         .types = MON_TYPES(TYPE_DARK, TYPE_PSYCHIC),
         .catchRate = 80,
         .expYield = 169,
@@ -3775,7 +3881,7 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_WATER_1, EGG_GROUP_WATER_2),
-        .abilities = { ABILITY_CONTRARY, ABILITY_SUCTION_CUPS, ABILITY_INFILTRATOR },
+        .abilities = { ABILITY_CONTRARY, ABILITY_CONTRARY, ABILITY_CONTRARY },
         .bodyColor = BODY_COLOR_BLUE,
         .speciesName = _("Malamar"),
     #if P_MODIFIED_MEGA_CRIES
@@ -4167,12 +4273,12 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
 #if P_GEN_9_MEGA_EVOLUTIONS
     [SPECIES_DRAGALGE_MEGA] =
     {
-        .baseHP        = 65,
-        .baseAttack    = 85,
+        .baseHP        = 95,
+        .baseAttack    = 75,
         .baseDefense   = 105,
         .baseSpeed     = 44,
-        .baseSpAttack  = 132,
-        .baseSpDefense = 163,
+        .baseSpAttack  = 142,
+        .baseSpDefense = 173,
         .types = MON_TYPES(TYPE_POISON, TYPE_DRAGON),
         .catchRate = 55,
         .expYield = 173,
@@ -4182,7 +4288,7 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_WATER_1, EGG_GROUP_DRAGON),
-        .abilities = { ABILITY_POISON_POINT, ABILITY_POISON_TOUCH, ABILITY_ADAPTABILITY },
+        .abilities = { ABILITY_MERCILESS, ABILITY_MERCILESS, ABILITY_MERCILESS },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Dragalge"),
     #if P_MODIFIED_MEGA_CRIES
@@ -4227,7 +4333,7 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
 #if P_FAMILY_CLAUNCHER
     [SPECIES_CLAUNCHER] =
     {
-        .baseHP        = 50,
+        .baseHP        = 70,
         .baseAttack    = 53,
         .baseDefense   = 62,
         .baseSpeed     = 44,
@@ -4374,11 +4480,11 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
 #if P_FAMILY_HELIOPTILE
     [SPECIES_HELIOPTILE] =
     {
-        .baseHP        = 44,
+        .baseHP        = 54,
         .baseAttack    = 38,
         .baseDefense   = 33,
         .baseSpeed     = 70,
-        .baseSpAttack  = 61,
+        .baseSpAttack  = 82,
         .baseSpDefense = 43,
         .types = MON_TYPES(TYPE_ELECTRIC, TYPE_NORMAL),
         .catchRate = 190,
@@ -4514,10 +4620,10 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
     [SPECIES_TYRUNT] =
     {
         .baseHP        = 58,
-        .baseAttack    = 89,
+        .baseAttack    = 101,
         .baseDefense   = 77,
         .baseSpeed     = 48,
-        .baseSpAttack  = 45,
+        .baseSpAttack  = 33,
         .baseSpDefense = 45,
         .types = MON_TYPES(TYPE_ROCK, TYPE_DRAGON),
         .catchRate = 45,
@@ -4584,10 +4690,10 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
     [SPECIES_TYRANTRUM] =
     {
         .baseHP        = 82,
-        .baseAttack    = 121,
+        .baseAttack    = 146,
         .baseDefense   = 119,
-        .baseSpeed     = 71,
-        .baseSpAttack  = 63,
+        .baseSpeed     = 76,
+        .baseSpAttack  = 33,
         .baseSpDefense = 59,
         .types = MON_TYPES(TYPE_ROCK, TYPE_DRAGON),
         .catchRate = 45,
@@ -4666,7 +4772,7 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MONSTER),
-        .abilities = { ABILITY_REFRIGERATE, ABILITY_NONE, ABILITY_SNOW_WARNING },
+        .abilities = { ABILITY_REFRIGERATE, ABILITY_SERENE_GRACE, ABILITY_SNOW_WARNING },
         .bodyColor = BODY_COLOR_BLUE,
         .speciesName = _("Amaura"),
         .cryId = CRY_AMAURA,
@@ -4742,7 +4848,7 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MONSTER),
-        .abilities = { ABILITY_REFRIGERATE, ABILITY_NONE, ABILITY_SNOW_WARNING },
+        .abilities = { ABILITY_REFRIGERATE, ABILITY_SERENE_GRACE, ABILITY_SNOW_WARNING },
         .bodyColor = BODY_COLOR_BLUE,
         .speciesName = _("Aurorus"),
         .cryId = CRY_AURORUS,
@@ -4874,7 +4980,7 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
     {
         .baseHP        = 78,
         .baseAttack    = 137,
-        .baseDefense   = 100,
+        .baseDefense   = 110,
         .baseSpeed     = 118,
         .baseSpAttack  = 74,
         .baseSpDefense = 93,
@@ -4888,7 +4994,7 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FLYING, EGG_GROUP_HUMAN_LIKE),
-        .abilities = { ABILITY_LIMBER, ABILITY_UNBURDEN, ABILITY_MOLD_BREAKER },
+        .abilities = { ABILITY_NO_GUARD, ABILITY_NO_GUARD, ABILITY_NO_GUARD },
         .bodyColor = BODY_COLOR_GREEN,
         .speciesName = _("Hawlucha"),
     #if P_MODIFIED_MEGA_CRIES
@@ -4932,12 +5038,12 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
 #if P_FAMILY_DEDENNE
     [SPECIES_DEDENNE] =
     {
-        .baseHP        = 67,
+        .baseHP        = 85,
         .baseAttack    = 58,
-        .baseDefense   = 57,
-        .baseSpeed     = 101,
-        .baseSpAttack  = 81,
-        .baseSpDefense = 67,
+        .baseDefense   = 85,
+        .baseSpeed     = 116,
+        .baseSpAttack  = 96,
+        .baseSpDefense = 85,
         .types = MON_TYPES(TYPE_ELECTRIC, TYPE_FAIRY),
         .catchRate = 180,
         .expYield = 151,
@@ -4947,7 +5053,7 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD, EGG_GROUP_FAIRY),
-        .abilities = { ABILITY_CHEEK_POUCH, ABILITY_PICKUP, ABILITY_PLUS },
+        .abilities = { ABILITY_CHEEK_POUCH, ABILITY_POWER_SPOT, ABILITY_PIXILATE },
         .bodyColor = BODY_COLOR_YELLOW,
         .speciesName = _("Dedenne"),
         .cryId = CRY_DEDENNE,
@@ -5006,7 +5112,7 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .baseAttack    = 25,
         .baseDefense   = 150,
         .baseSpeed     = 25,
-        .baseSpAttack  = 25,
+        .baseSpAttack  = 50,
         .baseSpDefense = 150,
         .types = MON_TYPES(TYPE_ROCK, TYPE_FAIRY),
         .catchRate = 60,
@@ -5094,7 +5200,7 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
-        .abilities = { ABILITY_CLEAR_BODY, ABILITY_NONE, ABILITY_NONE },
+        .abilities = { ABILITY_CLEAR_BODY, ABILITY_LEVITATE, ABILITY_SOLID_ROCK },
         .bodyColor = BODY_COLOR_PINK,
         .speciesName = _("Diancie"),
         .cryId = CRY_DIANCIE,
@@ -5153,9 +5259,9 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
     [SPECIES_DIANCIE_MEGA] =
     {
         .baseHP        = 75,
-        .baseAttack    = 50,
+        .baseAttack    = 65,
         .baseDefense   = 125,
-        .baseSpeed     = 125,
+        .baseSpeed     = 110,
         .baseSpAttack  = 150,
         .baseSpDefense = 125,
         .types = MON_TYPES(TYPE_ROCK, TYPE_FAIRY),
@@ -6336,11 +6442,11 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
     [SPECIES_BERGMITE] =
     {
         .baseHP        = 55,
-        .baseAttack    = 69,
+        .baseAttack    = 89,
         .baseDefense   = 85,
         .baseSpeed     = 28,
         .baseSpAttack  = 32,
-        .baseSpDefense = 35,
+        .baseSpDefense = 45,
         .types = MON_TYPES(TYPE_ICE),
         .catchRate = 190,
         .expYield = 61,
@@ -6555,10 +6661,10 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
     {
         .baseHP        = 40,
         .baseAttack    = 30,
-        .baseDefense   = 35,
+        .baseDefense   = 55,
         .baseSpeed     = 55,
-        .baseSpAttack  = 45,
-        .baseSpDefense = 40,
+        .baseSpAttack  = 65,
+        .baseSpDefense = 60,
         .types = MON_TYPES(TYPE_FLYING, TYPE_DRAGON),
         .catchRate = 190,
         .expYield = 49,
