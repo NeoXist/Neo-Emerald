@@ -1273,6 +1273,8 @@ bool32 CannotUseItemsInBattle(enum Item itemId, struct Pokemon *mon)
     {
         if (gBattleMons[battlerTarget].volatiles.embargo)
             return TRUE;
+        if (IsBattlerItemFriskDisabled(battlerTarget))
+            return TRUE;
     }
 
     // battleUsage checks

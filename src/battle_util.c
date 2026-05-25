@@ -80,6 +80,55 @@ static inline bool32 IsWingMove(u32 move);
 static inline bool32 IsKickingMove(u32 move);
 static inline bool32 IsAirMove(u32 move);
 
+bool32 HasLevitateAbility(enum Ability ability)
+{
+    return ability == ABILITY_LEVITATE
+        || ability == ABILITY_AETHERIAL
+        || ability == ABILITY_STRIDULATE;
+}
+
+bool32 HasRipenAbility(enum Ability ability)
+{
+    return ability == ABILITY_RIPEN
+        || ability == ABILITY_AMBROSIA;
+}
+
+bool32 HasAerilateAbility(enum Ability ability)
+{
+    return ability == ABILITY_AERILATE
+        || ability == ABILITY_AETHERIAL;
+}
+
+bool32 IsFriskDisablingItems(void)
+{
+    for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
+    {
+        if (IsBattlerAlive(battler) && GetBattlerAbility(battler) == ABILITY_FRISK)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+bool32 IsBattlerItemFriskDisabled(enum BattlerId battler)
+{
+    return gBattleStruct->friskItemDisabled[battler] && IsFriskDisablingItems();
+}
+
+bool32 IsFlowerMove(enum Move move)
+{
+    switch (move)
+    {
+    case MOVE_PETAL_DANCE:
+    case MOVE_PETAL_BLIZZARD:
+    case MOVE_FLOWER_SHIELD:
+    case MOVE_FLORAL_HEALING:
+    case MOVE_FLOWER_TRICK:
+        return TRUE;
+    default:
+        return FALSE;
+    }
+}
+
 extern const u8 *const gBattlescriptsForRunningByItem[];
 extern const u8 *const gBattlescriptsForUsingItem[];
 extern const u8 *const gBattlescriptsForSafariActions[];
@@ -3690,6 +3739,7 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 }
                 break;
             case ABILITY_HARVEST:
+            case ABILITY_AMBROSIA:
                 if ((IsBattlerWeatherAffected(battler, B_WEATHER_SUN) || RandomPercentage(RNG_HARVEST, 50))
                  && gBattleMons[battler].item == ITEM_NONE
                  && GetItemPocket(GetBattlerPartyState(battler)->usedHeldItem) == POCKET_BERRIES)
@@ -4054,6 +4104,29 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             {
                 SET_STATCHANGER(STAT_ATK, MAX_STAT_STAGE - gBattleMons[battler].statStages[STAT_ATK], FALSE);
                 BattleScriptCall(BattleScript_TargetsStatWasMaxedOut);
+                effect++;
+            }
+            break;
+        case ABILITY_ERUPTION_POINT:
+            if (gSpecialStatuses[battler].criticalHit
+             && IsBattlerTurnDamaged(battler, EXCLUDING_SUBSTITUTES)
+             && IsBattlerAlive(battler)
+             && CompareStat(battler, STAT_SPATK, MAX_STAT_STAGE, CMP_LESS_THAN, gLastUsedAbility))
+            {
+                SET_STATCHANGER(STAT_SPATK, MAX_STAT_STAGE - gBattleMons[battler].statStages[STAT_SPATK], FALSE);
+                BattleScriptCall(BattleScript_TargetsStatWasMaxedOut);
+                effect++;
+            }
+            break;
+        case ABILITY_TAR_BODY:
+            if (IsBattlerAlive(gBattlerAttacker)
+             && !gBattleStruct->unableToUseMove
+             && IsBattlerTurnDamaged(battler, EXCLUDING_SUBSTITUTES)
+             && !gBattleMons[gBattlerAttacker].volatiles.tarShot
+             && GetActiveGimmick(gBattlerAttacker) != GIMMICK_TERA)
+            {
+                PREPARE_ABILITY_BUFFER(gBattleTextBuff1, gLastUsedAbility);
+                BattleScriptCall(BattleScript_TarBodyActivates);
                 effect++;
             }
             break;
@@ -5859,6 +5932,8 @@ enum HoldEffect GetBattlerHoldEffectInternal(enum BattlerId battler, enum Abilit
 {
     if (gBattleMons[battler].volatiles.embargo)
         return HOLD_EFFECT_NONE;
+    if (IsBattlerItemFriskDisabled(battler))
+        return HOLD_EFFECT_NONE;
     if (gFieldStatuses & STATUS_FIELD_MAGIC_ROOM)
         return HOLD_EFFECT_NONE;
     if (ability == ABILITY_KLUTZ && !gBattleMons[battler].volatiles.gastroAcid)
@@ -6046,7 +6121,7 @@ static bool32 IsBattlerUngroundedByAbilityItemOrEffect(enum BattlerId battler, e
         return TRUE;
     if (holdEffect == HOLD_EFFECT_AIR_BALLOON)
         return TRUE;
-    if (ability == ABILITY_LEVITATE)
+    if (HasLevitateAbility(ability))
         return TRUE;
     return FALSE;
 }
@@ -6811,8 +6886,17 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct BattleContext *ctx)
             modifier = uq4_12_multiply(modifier, UQ_4_12(GetConfig(B_ATE_MULTIPLIER) >= GEN_7 ? 1.2 : 1.3));
         break;
     case ABILITY_AERILATE:
+    case ABILITY_AETHERIAL:
         if (moveType == TYPE_FLYING && gBattleStruct->battlerState[battlerAtk].ateBoost)
             modifier = uq4_12_multiply(modifier, UQ_4_12(GetConfig(B_ATE_MULTIPLIER) >= GEN_7 ? 1.2 : 1.3));
+        break;
+    case ABILITY_FULL_BLOOM:
+        if (IsFlowerMove(move))
+            modifier = uq4_12_multiply(modifier, UQ_4_12(1.25));
+        break;
+    case ABILITY_STRIDULATE:
+        if (IsSoundMove(move) && moveType == TYPE_BUG && gBattleStruct->battlerState[battlerAtk].ateBoost)
+            modifier = uq4_12_multiply(modifier, UQ_4_12(1.3));
         break;
     case ABILITY_NORMALIZE:
         if (moveType == TYPE_NORMAL && gBattleStruct->battlerState[battlerAtk].ateBoost && GetConfig(B_ATE_MULTIPLIER) >= GEN_7)
@@ -8146,7 +8230,7 @@ static inline uq4_12_t GetDefenderItemsModifier(struct BattleContext *ctx)
                 gSpecialStatuses[ctx->battlerDef].berryReduced = TRUE;
             if (ctx->aiCalc && AI_DAMAGES_THROUGH_BERRIES)
                 ctx->aiCheckBerryModifier = TRUE;
-            return (ctx->abilityDef == ABILITY_RIPEN) ? UQ_4_12(0.25) : UQ_4_12(0.5);
+            return HasRipenAbility(ctx->abilityDef) ? UQ_4_12(0.25) : UQ_4_12(0.5);
         }
         break;
     default:
@@ -8841,12 +8925,12 @@ static inline uq4_12_t CalcTypeEffectivenessMultiplierInternal(struct BattleCont
         && !(ctx->holdEffectDef == HOLD_EFFECT_RING_TARGET && IS_BATTLER_OF_TYPE(ctx->battlerDef, TYPE_FLYING) && !IsBattlerUngroundedByAbilityItemOrEffect(ctx->battlerDef, ctx->abilityDef, ctx->holdEffectDef)))
     {
         modifier = UQ_4_12(0.0);
-        if (ctx->updateFlags && ctx->abilityDef == ABILITY_LEVITATE)
+        if (ctx->updateFlags && HasLevitateAbility(ctx->abilityDef))
         {
             gBattleStruct->moveResultFlags[ctx->battlerDef] |= (MOVE_RESULT_MISSED | MOVE_RESULT_DOESNT_AFFECT_FOE);
-            gLastUsedAbility = ABILITY_LEVITATE;
+            gLastUsedAbility = ctx->abilityDef;
             ctx->abilityBlocked = TRUE;
-            RecordAbilityBattle(ctx->battlerDef, ABILITY_LEVITATE);
+            RecordAbilityBattle(ctx->battlerDef, ctx->abilityDef);
         }
         else if (ctx->holdEffectDef == HOLD_EFFECT_AIR_BALLOON)
         {
@@ -8933,7 +9017,7 @@ uq4_12_t CalcPartyMonTypeEffectivenessMultiplier(enum Move move, u16 speciesDef,
         if (GetSpeciesType(speciesDef, 1) != GetSpeciesType(speciesDef, 0))
             MulByTypeEffectiveness(&ctx, &modifier, GetSpeciesType(speciesDef, 1));
 
-        if (moveType == TYPE_GROUND && (abilityDef == ABILITY_LEVITATE || abilityDef == ABILITY_SHIELDS_DOWN) && !(gFieldStatuses & STATUS_FIELD_GRAVITY))
+        if (moveType == TYPE_GROUND && (HasLevitateAbility(abilityDef) || abilityDef == ABILITY_SHIELDS_DOWN) && !(gFieldStatuses & STATUS_FIELD_GRAVITY))
             modifier = UQ_4_12(0.0);
         if (abilityDef == ABILITY_WONDER_GUARD && modifier <= UQ_4_12(1.0) && GetMovePower(move) != 0)
             modifier = UQ_4_12(0.0);
@@ -8979,10 +9063,11 @@ uq4_12_t GetOverworldTypeEffectiveness(struct Pokemon *mon, enum Type moveType)
     if (type2 != type1)
         MulByTypeEffectiveness(&ctx, &modifier, type2);
 
+        enum Ability abilityDef = ctx.abilityDef;
         if ((modifier <= UQ_4_12(1.0)  &&  abilityDef == ABILITY_WONDER_GUARD)
          || (moveType == TYPE_FIRE     &&  abilityDef == ABILITY_FLASH_FIRE)
          || (moveType == TYPE_GRASS    &&  abilityDef == ABILITY_SAP_SIPPER)
-         || (moveType == TYPE_GROUND   && (abilityDef == ABILITY_LEVITATE
+         || (moveType == TYPE_GROUND   && (HasLevitateAbility(abilityDef)
                                        ||  abilityDef == ABILITY_EARTH_EATER
                                        ||  abilityDef == ABILITY_SHIELDS_DOWN))
          || (moveType == TYPE_WATER    && (abilityDef == ABILITY_WATER_ABSORB
@@ -10239,7 +10324,7 @@ bool32 CanMonParticipateInSkyBattle(struct Pokemon *mon)
     u32 species = GetMonData(mon, MON_DATA_SPECIES);
     u32 monAbilityNum = GetMonData(mon, MON_DATA_ABILITY_NUM);
 
-    bool32 hasLevitateAbility = GetSpeciesAbility(species, monAbilityNum) == ABILITY_LEVITATE;
+    bool32 hasLevitateAbility = HasLevitateAbility(GetSpeciesAbility(species, monAbilityNum));
     bool32 isFlyingType = GetSpeciesType(species, 0) == TYPE_FLYING || GetSpeciesType(species, 1) == TYPE_FLYING;
     bool32 monIsValidAndNotEgg = GetMonData(mon, MON_DATA_SANITY_HAS_SPECIES) && !GetMonData(mon, MON_DATA_IS_EGG);
 
@@ -11023,7 +11108,7 @@ u32 GetTotalAccuracy(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum 
     if (gBattleStruct->battlerState[battlerAtk].usedMicleBerry)
     {
         // TODO: Is this true?
-        if (atkAbility == ABILITY_RIPEN)
+        if (HasRipenAbility(atkAbility))
             calc = (calc * 140) / 100;  // ripen gives 40% acc boost
         else
             calc = (calc * 120) / 100;  // 20% acc boost

@@ -168,15 +168,6 @@
 #define METATILE_Contest_FloorShadow         0x261
 #define METATILE_Contest_WallShadow          0x221
 
-// Contest Hall entrance door metatiles (used by door animation selection).
-// These IDs are the bottom metatile of the door across the various ContestHall layouts.
-#define METATILE_ContestHall_Door               0x274
-#define METATILE_ContestHallCool_Door           0x2C4
-#define METATILE_ContestHallBeauty_Door         0x284
-#define METATILE_ContestHallCute_Door           0x2B4
-#define METATILE_ContestHallSmart_Door          0x294
-#define METATILE_ContestHallTough_Door          0x2A4
-
 // gTileset_DepartmentStore
 #define METATILE_DepartmentStore_ElevatorDoor  0x28D
 
@@ -268,44 +259,32 @@
 #define METATILE_GameCorner_StairsTop                 0x29E
 
 // gTileset_General
-#define METATILE_General_CalmWater            0x170
-#define METATILE_General_CaveEntrance_Bottom  0x0A7
-#define METATILE_General_CaveEntrance_Top     0x09F
-#define METATILE_General_Door                 0x021
-#define METATILE_General_Door_Gym             0x1CD
-#define METATILE_General_Door_PokeCenter      0x061
-#define METATILE_General_Door_PokeMart        0x041
-#define METATILE_General_Grass                0x001
-#define METATILE_General_Grass_TreeLeft       0x1CE
-#define METATILE_General_Grass_TreeRight      0x1CF
-#define METATILE_General_Grass_TreeUp         0x00E
-#define METATILE_General_MuddySlope_Frame0    0x0E8
-#define METATILE_General_MuddySlope_Frame1    0x0E9
-#define METATILE_General_MuddySlope_Frame2    0x0EA
-#define METATILE_General_MuddySlope_Frame3    0x0EB
-#define METATILE_General_ReflectiveWater      0x0A1
-#define METATILE_General_RockWall_GrassBase   0x079
-#define METATILE_General_RockWall_RockBase    0x07C
-#define METATILE_General_RockWall_SandBase    0x091
-#define METATILE_General_RoughDeepWater       0x14F
-#define METATILE_General_RoughWater           0x14E
-#define METATILE_General_SandPit_Center       0x121
-#define METATILE_General_TallGrass            0x00D
-#define METATILE_General_TallGrass_TreeLeft   0x1C6
-#define METATILE_General_TallGrass_TreeRight  0x1C7
-#define METATILE_General_TallGrass_TreeUp     0x025
-
-// Compatibility aliases for legacy secret base entrance labels.
-#define METATILE_General_SecretBase_TreeLeft   METATILE_General_Grass_TreeLeft
-#define METATILE_General_SecretBase_TreeRight  METATILE_General_Grass_TreeRight
-#define METATILE_General_SecretBase_VineLeft   METATILE_General_TallGrass_TreeLeft
-#define METATILE_General_SecretBase_VineRight  METATILE_General_TallGrass_TreeRight
-#define METATILE_General_RedCaveIndent         METATILE_General_RockWall_RockBase
-#define METATILE_General_RedCaveOpen           METATILE_General_CaveEntrance_Bottom
-#define METATILE_General_YellowCaveIndent      METATILE_General_RockWall_SandBase
-#define METATILE_General_YellowCaveOpen        METATILE_General_CaveEntrance_Bottom
-#define METATILE_General_BlueCaveIndent        METATILE_General_RockWall_GrassBase
-#define METATILE_General_BlueCaveOpen          METATILE_General_CaveEntrance_Bottom
+#define METATILE_General_CalmWater             0x170
+#define METATILE_General_CaveEntrance_Top      0x09F
+#define METATILE_General_Door                  0x021
+#define METATILE_General_Door_Gym              0x1CD
+#define METATILE_General_Door_PokeCenter       0x061
+#define METATILE_General_Door_PokeMart         0x041
+#define METATILE_General_Grass                 0x001
+#define METATILE_General_Grass_TreeUp          0x00E
+#define METATILE_General_MuddySlope_Frame0     0x0E8
+#define METATILE_General_MuddySlope_Frame1     0x0E9
+#define METATILE_General_MuddySlope_Frame2     0x0EA
+#define METATILE_General_MuddySlope_Frame3     0x0EB
+#define METATILE_General_ReflectiveWater       0x0A1
+#define METATILE_General_RockWall_GrassBase    0x079
+#define METATILE_General_RockWall_RockBase     0x07C
+#define METATILE_General_RoughDeepWater        0x14F
+#define METATILE_General_RoughWater            0x14E
+#define METATILE_General_SandPit_Center        0x121
+#define METATILE_General_SecretBase_TreeLeft   0x1CE
+#define METATILE_General_SecretBase_TreeRight  0x1CF
+#define METATILE_General_TallGrass             0x00D
+#define METATILE_General_TallGrass_TreeLeft    0x1C6
+#define METATILE_General_TallGrass_TreeRight   0x1C7
+#define METATILE_General_TallGrass_TreeUp      0x025
+#define METATILE_General_YellowCaveIndent      0x091
+#define METATILE_General_YellowCaveOpen        0x0A7
 
 // gTileset_GenericBuilding
 #define METATILE_GenericBuilding_TableEdge               0x2F1
@@ -1070,6 +1049,12 @@
 #define METATILE_ViridianForest_HugeTreeTopMiddle_Mowed  0x281
 
 // Other
+#define METATILE_ContestHallBeauty_Door              0x284
+#define METATILE_ContestHallCool_Door                0x2C4
+#define METATILE_ContestHallCute_Door                0x2B4
+#define METATILE_ContestHallSmart_Door               0x294
+#define METATILE_ContestHallTough_Door               0x2A4
+#define METATILE_ContestHall_Door                    0x274
 #define METATILE_GeneralFrlg_CalmWater               0x12B
 #define METATILE_GeneralFrlg_Door                    0x03D
 #define METATILE_GeneralFrlg_Plain_Grass             0x00D

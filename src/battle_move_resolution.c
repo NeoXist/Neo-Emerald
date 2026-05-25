@@ -78,6 +78,9 @@ static enum CancelerResult CancelerSkyDrop(struct BattleContext *ctx)
 
 static enum CancelerResult CancelerRecharge(struct BattleContext *ctx)
 {
+    if (GetBattlerAbility(ctx->battlerAtk) == ABILITY_SWIFT_ASCENT)
+        return CANCELER_RESULT_SUCCESS;
+
     if (gBattleMons[ctx->battlerAtk].volatiles.rechargeTimer > 0)
     {
         CancelMultiTurnMoves(ctx->battlerAtk, SKY_DROP_ATTACKCANCELER_CHECK);
@@ -1556,6 +1559,16 @@ static enum CancelerResult CancelerCharging(struct BattleContext *ctx)
 {
     if (!gBattleMoveEffects[GetMoveEffect(ctx->move)].twoTurnEffect)
         return CANCELER_RESULT_SUCCESS;
+
+    if (GetBattlerAbility(ctx->battlerAtk) == ABILITY_SWIFT_ASCENT)
+    {
+        gProtectStructs[ctx->battlerAtk].chargingTurn = FALSE;
+        gBattleMons[ctx->battlerAtk].volatiles.multipleTurns = FALSE;
+        gBattleMons[ctx->battlerAtk].volatiles.semiInvulnerable = STATE_NONE;
+        gBattleScripting.animTurn = 1;
+        gBattleScripting.animTargetsHit = 0;
+        return CANCELER_RESULT_SUCCESS;
+    }
 
     enum CancelerResult result = CANCELER_RESULT_SUCCESS;
 

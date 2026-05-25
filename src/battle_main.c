@@ -5843,6 +5843,7 @@ enum Type TrySetAteType(enum Move move, enum BattlerId battlerAtk, enum Ability 
         ateType = TYPE_ICE;
         break;
     case ABILITY_AERILATE:
+    case ABILITY_AETHERIAL:
         ateType = TYPE_FLYING;
         break;
     case ABILITY_GALVANIZE:
@@ -6063,7 +6064,13 @@ enum Type GetDynamicMoveType(struct Pokemon *mon, enum Move move, enum BattlerId
         break;
     }
 
-    if (IsSoundMove(move) && ability == ABILITY_LIQUID_VOICE)
+    if (IsSoundMove(move) && moveType == TYPE_NORMAL && ability == ABILITY_STRIDULATE)
+    {
+        if (state == MON_IN_BATTLE)
+            gBattleStruct->battlerState[battler].ateBoost = TRUE;
+        return TYPE_BUG;
+    }
+    else if (IsSoundMove(move) && ability == ABILITY_LIQUID_VOICE)
     {
         return TYPE_WATER;
     }

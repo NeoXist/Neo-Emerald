@@ -274,6 +274,24 @@ gSpecials::
 	def_special CreateInGameTradePokemon
 	def_special DoInGameTradeScene
 	def_special GetTradeSpecies
+	def_special BufferCategoryTradeInfo
+	def_special CheckCategoryTradeOffer
+	def_special CreateCategoryTradePokemon
+	def_special GetDaycareGiftPoolEggsRemaining
+	def_special GiveDaycareGiftPoolEgg
+	def_special GiveDaycareGiftStarterEgg
+	def_special IsFossilPoolEmpty
+	def_special TryTakeRandomFossilFromPool
+	def_special ConfirmFossilPoolTake
+	def_special FossilPool_UpdateVisibility
+	def_special FossilRevival_AdvanceReadyIfRegenerating
+	def_special FossilRevival_GetState
+	def_special FossilRevival_HasAnyFossilInBag
+	def_special FossilRevival_CountFossilsInBag
+	def_special FossilRevival_GetOnlyFossilIndex
+	def_special FossilRevival_SubmitSelectedFossil
+	def_special FossilRevival_GetPendingSpecies
+	def_special FossilRevival_FinishRevival
 	def_special GetWeekCount
 	def_special RetrieveLotteryNumber
 	def_special PickLotteryCornerTicket

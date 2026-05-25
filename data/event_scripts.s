@@ -59,6 +59,10 @@
 #include "constants/sound.h"
 #include "constants/species.h"
 #include "constants/trade.h"
+#include "constants/category_trades.h"
+#include "constants/daycare_gift_eggs.h"
+#include "constants/fossil_pool.h"
+#include "constants/fossil_revival.h"
 #include "constants/trainer_hill.h"
 #include "constants/trainer_tower.h"
 #include "constants/trainers.h"
@@ -308,6 +312,7 @@ gStdScripts_End::
 	.include "data/maps/RustboroCity_Flat2_2F/scripts.inc"
 	.include "data/maps/RustboroCity_Flat2_3F/scripts.inc"
 	.include "data/maps/RustboroCity_House3/scripts.inc"
+	.include "data/maps/RustboroCity_GameCorner/scripts.inc"
 	.include "data/maps/FortreeVillage_House1/scripts.inc"
 	.include "data/maps/FortreeVillage_Gym/scripts.inc"
 	.include "data/maps/FortreeVillage_PokemonCenter_1F/scripts.inc"
@@ -1194,6 +1199,11 @@ EventScript_SetBrineyLocation_Route109::
 	.include "data/scripts/record_mix.inc"
 	.include "data/scripts/pc.inc"
 	.include "data/scripts/move_relearner.inc"
+	.include "data/scripts/badge_dice_casino.inc"
+	.include "data/scripts/category_trades.inc"
+	.include "data/scripts/daycare_gift_eggs.inc"
+	.include "data/scripts/fossil_pool.inc"
+	.include "data/scripts/fossil_revival.inc"
 
 @ scripts/notices.inc? signs.inc? See comment about text/notices.inc
 Common_EventScript_ShowPokemartSign::

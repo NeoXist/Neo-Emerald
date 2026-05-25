@@ -428,4 +428,11 @@ void TryResetConsecutiveUseCounter(enum BattlerId battler);
 void SetOrClearRageVolatile(void);
 enum BattlerId GetTargetBySlot(enum BattlerId battlerAtk, enum BattlerId battlerDef);
 
+bool32 HasLevitateAbility(enum Ability ability);
+bool32 HasRipenAbility(enum Ability ability);
+bool32 HasAerilateAbility(enum Ability ability);
+bool32 IsFriskDisablingItems(void);
+bool32 IsBattlerItemFriskDisabled(enum BattlerId battler);
+bool32 IsFlowerMove(enum Move move);
+
 #endif // GUARD_BATTLE_UTIL_H

@@ -185,7 +185,7 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_SAILOR",
-      "x": 52,
+      "x": 58,
       "y": 43,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
@@ -251,7 +251,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_5",
       "x": 11,
-      "y": 30,
+      "y": 29,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -353,6 +353,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SlateportCity_EventScript_PowerTMClerk",
       "flag": "FLAG_HIDE_SLATEPORT_CITY_TM_SALESMAN"
+    },
+    {
+      "local_id": "LOCALID_SLATEPORT_FOSSIL_SCIENTIST",
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST_1",
+      "x": 8,
+      "y": 45,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SlateportCity_EventScript_FossilScientist",
+      "flag": "0"
     },
     {
       "local_id": "LOCALID_SLATEPORT_ENERGY_GURU",
@@ -529,15 +543,15 @@
       "dest_warp_id": "0"
     },
     {
-      "x": 62,
-      "y": 46,
+      "x": 35,
+      "y": 40,
       "elevation": 0,
       "dest_map": "MAP_SLATEPORT_CITY_MART",
       "dest_warp_id": "0"
     },
     {
-      "x": 47,
-      "y": 40,
+      "x": 80,
+      "y": 10,
       "elevation": 0,
       "dest_map": "MAP_SLATEPORT_CITY_STERNS_SHIPYARD_1F",
       "dest_warp_id": "0"
@@ -578,8 +592,8 @@
       "dest_warp_id": "1"
     },
     {
-      "x": 53,
-      "y": 12,
+      "x": 64,
+      "y": 32,
       "elevation": 0,
       "dest_map": "MAP_SLATEPORT_CITY_HARBOR",
       "dest_warp_id": "0"
@@ -637,8 +651,8 @@
     },
     {
       "type": "sign",
-      "x": 64,
-      "y": 46,
+      "x": 33,
+      "y": 31,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Common_EventScript_ShowPokemartSign"
@@ -709,8 +723,8 @@
     },
     {
       "type": "sign",
-      "x": 63,
-      "y": 46,
+      "x": 33,
+      "y": 58,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Common_EventScript_ShowPokemartSign"

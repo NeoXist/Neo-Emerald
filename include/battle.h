@@ -644,6 +644,7 @@ struct BattleStruct
     struct Illusion illusion[MAX_BATTLERS_COUNT];
     enum BattlerId soulheartBattlerId;
     enum BattlerId friskedBattler; // Frisk needs to identify 2 battlers in double battles.
+    u8 friskItemDisabled[MAX_BATTLERS_COUNT]; // Frisk: foe items disabled while a Frisk user is active.
     enum BattlerId quickClawBattlerId;
     struct LostItem itemLost[NUM_BATTLE_SIDES][PARTY_SIZE];  // Pokemon that had items consumed or stolen (two bytes per party member per side)
     u8 blunderPolicy:1; // should blunder policy activate

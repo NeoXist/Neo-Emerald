@@ -327,7 +327,7 @@
       "x": 42,
       "y": 26,
       "elevation": 0,
-      "dest_map": "MAP_RUSTBORO_CITY_HOUSE3",
+      "dest_map": "MAP_RUSTBORO_CITY_GAME_CORNER",
       "dest_warp_id": "0"
     }
   ],

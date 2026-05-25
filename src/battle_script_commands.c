@@ -2783,6 +2783,8 @@ void SetMoveEffect(enum BattlerId battlerAtk, enum BattlerId effectBattler, enum
     case MOVE_EFFECT_RECHARGE:
         if (B_SKIP_RECHARGE == GEN_1 && !IsBattlerAlive(gBattlerTarget))  // Skip recharge if gen 1 and foe is KO'd
             break;
+        if (GetBattlerAbility(gEffectBattler) == ABILITY_SWIFT_ASCENT)
+            break;
 
         gBattleMons[gEffectBattler].volatiles.rechargeTimer = 2;
         gLockedMoves[gEffectBattler] = gCurrentMove;
@@ -13551,6 +13553,7 @@ void BS_TryFriskMessage(void)
             && IsBattlerAlive(gBattlerTarget)
             && gBattleMons[gBattlerTarget].item != ITEM_NONE)
         {
+            gBattleStruct->friskItemDisabled[gBattlerTarget] = TRUE;
             gLastUsedItem = gBattleMons[gBattlerTarget].item;
             RecordItemEffectBattle(gBattlerTarget, GetBattlerHoldEffectIgnoreNegation(gBattlerTarget));
             // If Frisk identifies two mons' items, show the pop-up only once.

@@ -8,6 +8,8 @@ SlateportCity_OnTransition:
 	call SlateportCity_EventScript_EnterSlateport
 	call_if_eq VAR_SLATEPORT_CITY_STATE, 1, SlateportCity_EventScript_MovePeopleForSternInterview
 	call_if_eq VAR_SLATEPORT_OUTSIDE_MUSEUM_STATE, 1, SlateportCity_EventScript_SetReadyForScottScene
+	setvar VAR_0x8008, FOSSIL_REVIVAL_SLATEPORT
+	special FossilRevival_AdvanceReadyIfRegenerating
 	end
 
 SlateportCity_EventScript_EnterSlateport::
@@ -112,6 +114,9 @@ SlateportCity_Movement_ScottExit:
 	walk_left
 	walk_left
 	step_end
+
+SlateportCity_EventScript_FossilScientist::
+	goto FossilRevival_EventScript_Slateport
 
 SlateportCity_EventScript_EnergyGuru::
 	lock

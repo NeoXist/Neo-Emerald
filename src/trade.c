@@ -40,6 +40,7 @@
 #include "text_window.h"
 #include "trainer_card.h"
 #include "trade.h"
+#include "category_trades.h"
 #include "union_room.h"
 #include "util.h"
 #include "window.h"
@@ -3338,14 +3339,28 @@ static void BufferTradeSceneStrings(void)
     }
     else
     {
-        ingameTrade = &sIngameTrades[gSpecialVar_0x8005];
-        StringCopy(gStringVar1, ingameTrade->otName);
-        StringCopy_Nickname(gStringVar3, ingameTrade->nickname);
-        if (gSpecialVar_0x8004 == PC_MON_CHOSEN)
-            GetMonData(&gEnemyParty[TRADEMON_FROM_PC], MON_DATA_NICKNAME, name);
+        if (gCategoryTradeSceneActive)
+        {
+            GetMonData(&gEnemyParty[0], MON_DATA_OT_NAME, gStringVar1);
+            GetMonData(&gEnemyParty[0], MON_DATA_NICKNAME, name);
+            StringCopy_Nickname(gStringVar3, name);
+            if (gSpecialVar_0x8004 == PC_MON_CHOSEN)
+                GetMonData(&gEnemyParty[TRADEMON_FROM_PC], MON_DATA_NICKNAME, name);
+            else
+                GetMonData(&gPlayerParty[gSpecialVar_0x8004], MON_DATA_NICKNAME, name);
+            StringCopy_Nickname(gStringVar2, name);
+        }
         else
-            GetMonData(&gPlayerParty[gSpecialVar_0x8004], MON_DATA_NICKNAME, name);
-        StringCopy_Nickname(gStringVar2, name);
+        {
+            ingameTrade = &sIngameTrades[gSpecialVar_0x8005];
+            StringCopy(gStringVar1, ingameTrade->otName);
+            StringCopy_Nickname(gStringVar3, ingameTrade->nickname);
+            if (gSpecialVar_0x8004 == PC_MON_CHOSEN)
+                GetMonData(&gEnemyParty[TRADEMON_FROM_PC], MON_DATA_NICKNAME, name);
+            else
+                GetMonData(&gPlayerParty[gSpecialVar_0x8004], MON_DATA_NICKNAME, name);
+            StringCopy_Nickname(gStringVar2, name);
+        }
     }
 }
 
@@ -3868,7 +3883,9 @@ static bool8 DoTradeAnim_Cable(void)
             sTradeAnim->state++;
         break;
     case STATE_TRY_EVOLUTION: // Only if in-game trade, link trades use CB2_TryLinkTradeEvolution
-        TradeMons(gSpecialVar_0x8005, 0);
+        TradeMons(gSelectedTradeMonPositions[TRADE_PLAYER], 0);
+        if (gCategoryTradeSceneActive)
+            gCategoryTradeSceneActive = FALSE;
         gCB2_AfterEvolution = CB2_InGameTrade;
         evoTarget = GetEvolutionTargetSpecies(&gPlayerParty[gSelectedTradeMonPositions[TRADE_PLAYER]], EVO_MODE_TRADE, ITEM_NONE, &gEnemyParty[0], NULL, CHECK_EVO);
         if (evoTarget != SPECIES_NONE)
@@ -4369,6 +4386,8 @@ static bool8 DoTradeAnim_Wireless(void)
         break;
     case STATE_TRY_EVOLUTION: // Only if in-game trade, link trades use CB2_TryLinkTradeEvolution
         TradeMons(gSpecialVar_0x8004, 0);
+        if (gCategoryTradeSceneActive)
+            gCategoryTradeSceneActive = FALSE;
         gCB2_AfterEvolution = CB2_InGameTrade;
         struct Pokemon *canEvolveMon;
         if (gSpecialVar_0x8004 == PC_MON_CHOSEN)

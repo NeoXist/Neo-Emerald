@@ -892,8 +892,8 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_FRISK] =
     {
         .name = _("Frisk"),
-        .description = COMPOUND_STRING("Checks a foe's item."),
-        .aiRating = 3,
+        .description = COMPOUND_STRING("Reveals and disables foe items."),
+        .aiRating = 4,
     },
 
     [ABILITY_RECKLESS] =
@@ -2507,6 +2507,55 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     {
         .name = _("Ram Head"),
         .description = COMPOUND_STRING("Powers up ramming moves."),
+        .aiRating = 5,
+    },
+
+    [ABILITY_FULL_BLOOM] =
+    {
+        .name = _("Full Bloom"),
+        .description = COMPOUND_STRING("Powers up flower moves."),
+        .aiRating = 5,
+    },
+
+    [ABILITY_ERUPTION_POINT] =
+    {
+        .name = _("Eruption Point"),
+        .description = COMPOUND_STRING("Critical hits raise Sp. Atk."),
+        .aiRating = 5,
+    },
+
+    [ABILITY_SWIFT_ASCENT] =
+    {
+        .name = _("Swift Ascent"),
+        .description = COMPOUND_STRING("Skips charge and recharge."),
+        .aiRating = 6,
+    },
+
+    [ABILITY_AETHERIAL] =
+    {
+        .name = _("Aetherial"),
+        .description = COMPOUND_STRING("Levitate. Normal moves become Flying."),
+        .aiRating = 6,
+    },
+
+    [ABILITY_AMBROSIA] =
+    {
+        .name = _("Ambrosia"),
+        .description = COMPOUND_STRING("Harvest and Ripen combined."),
+        .aiRating = 6,
+    },
+
+    [ABILITY_STRIDULATE] =
+    {
+        .name = _("Stridulate"),
+        .description = COMPOUND_STRING("Levitate. Sound moves become Bug."),
+        .aiRating = 6,
+    },
+
+    [ABILITY_TAR_BODY] =
+    {
+        .name = _("Tar Body"),
+        .description = COMPOUND_STRING("Fires Tar Shot when hit."),
         .aiRating = 5,
     },
 };

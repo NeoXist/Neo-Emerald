@@ -471,6 +471,25 @@ static const struct MenuAction MultichoiceList_YesNoInfo[] =
     {gText_Info2},
 };
 
+static const struct MenuAction MultichoiceList_DaycareGiftEggs[] =
+{
+    {COMPOUND_STRING("Mystery EGG")},
+    {COMPOUND_STRING("Starter EGG")},
+    {gText_Exit},
+};
+
+static const struct MenuAction MultichoiceList_DaycareGiftPool[] =
+{
+    {COMPOUND_STRING("Yes")},
+    {gText_Exit},
+};
+
+static const struct MenuAction MultichoiceList_DaycareGiftStarter[] =
+{
+    {COMPOUND_STRING("Yes")},
+    {gText_Exit},
+};
+
 static const struct MenuAction MultichoiceList_BattleMode[] =
 {
     {COMPOUND_STRING("SINGLE BATTLE")},
@@ -1141,8 +1160,8 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_MECHADOLL5_Q1]              = MULTICHOICE(MultichoiceList_Mechadoll5_Q1),
     [MULTI_MECHADOLL5_Q2]              = MULTICHOICE(MultichoiceList_Mechadoll5_Q2),
     [MULTI_MECHADOLL5_Q3]              = MULTICHOICE(MultichoiceList_Mechadoll5_Q3),
-    [MULTI_UNUSED_40]                  = MULTICHOICE(MultichoiceList_Exit),
-    [MULTI_UNUSED_41]                  = MULTICHOICE(MultichoiceList_Exit),
+    [MULTI_DAYCARE_GIFT_POOL]            = MULTICHOICE(MultichoiceList_DaycareGiftPool),
+    [MULTI_DAYCARE_GIFT_STARTER]         = MULTICHOICE(MultichoiceList_DaycareGiftStarter),
     [MULTI_VENDING_MACHINE]            = MULTICHOICE(MultichoiceList_VendingMachine),
     [MULTI_MACH_BIKE_INFO]             = MULTICHOICE(MultichoiceList_MachBikeInfo),
     [MULTI_ACRO_BIKE_INFO]             = MULTICHOICE(MultichoiceList_AcroBikeInfo),
@@ -1152,7 +1171,7 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_GAME_CORNER_DOLLS]          = MULTICHOICE(MultichoiceList_GameCornerDolls),
     [MULTI_GAME_CORNER_COINS]          = MULTICHOICE(MultichoiceList_GameCornerCoins),
     [MULTI_HOWS_FISHING]               = MULTICHOICE(MultichoiceList_HowsFishing),
-    [MULTI_UNUSED_51]                  = MULTICHOICE(MultichoiceList_Exit),
+    [MULTI_DAYCARE_GIFT_EGGS]            = MULTICHOICE(MultichoiceList_DaycareGiftEggs),
     [MULTI_SSTIDAL_SLATEPORT_WITH_BF]  = MULTICHOICE(MultichoiceList_SSTidalSlateportWithBF),
     [MULTI_SSTIDAL_BATTLE_FRONTIER]    = MULTICHOICE(MultichoiceList_SSTidalBattleFrontier),
     [MULTI_RIGHTLEFT]                  = MULTICHOICE(MultichoiceList_RightLeft),

@@ -6957,6 +6957,19 @@ BattleScript_FriskActivates::
 	restoretarget
 	return
 
+BattleScript_TarBodyActivates::
+	call BattleScript_AbilityPopUp
+	setstatchanger STAT_SPEED, 1, TRUE
+	statbuffchange BS_ATTACKER, STAT_CHANGE_ALLOW_PTR, BattleScript_TarBodyTryTarShot
+	printfromtable gStatDownStringIds
+	waitmessage B_WAIT_TIME_LONG
+BattleScript_TarBodyTryTarShot::
+	trytarshot BattleScript_TarBodyEnd
+	printstring STRINGID_PKMNBECAMEWEAKERTOFIRE
+	waitmessage B_WAIT_TIME_LONG
+BattleScript_TarBodyEnd::
+	return
+
 BattleScript_ImposterActivates::
 	call BattleScript_AbilityPopUp
 	transformdataexecution
