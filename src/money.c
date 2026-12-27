@@ -10,6 +10,7 @@
 #include "strings.h"
 #include "decompress.h"
 #include "tv.h"
+#include "game_options.h"
 
 EWRAM_DATA static u8 sMoneyBoxWindowId = 0;
 EWRAM_DATA static u8 sMoneyLabelSpriteId = 0;
@@ -77,6 +78,8 @@ void SetMoney(u32 *moneyPtr, u32 newValue)
 
 bool8 IsEnoughMoney(u32 *moneyPtr, u32 cost)
 {
+    if (GameOptions_InfiniteMoneyEnabled())
+        return TRUE;
     if (GetMoney(moneyPtr) >= cost)
         return TRUE;
     else
@@ -106,6 +109,9 @@ void AddMoney(u32 *moneyPtr, u32 toAdd)
 void RemoveMoney(u32 *moneyPtr, u32 toSub)
 {
     u32 toSet = GetMoney(moneyPtr);
+
+    if (GameOptions_InfiniteMoneyEnabled())
+        return;
 
     // can't subtract more than you already have
     if (toSet < toSub)

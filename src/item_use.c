@@ -16,6 +16,7 @@
 #include "fieldmap.h"
 #include "field_effect.h"
 #include "field_player_avatar.h"
+#include "game_documents.h"
 #include "field_screen_effect.h"
 #include "field_weather.h"
 #include "fishing.h"
@@ -1636,6 +1637,36 @@ void ItemUseOutOfBattle_TownMap(u8 taskId)
     else
     {
         gTasks[taskId].func = ItemUseOnFieldCB_TownMap;
+    }
+}
+
+static void CB2_OpenGameDocumentsFromBag(void)
+{
+    CB2_InitGameDocuments(CB2_ReturnToBagMenuPocket);
+}
+
+static void Task_OpenRegisteredGameDocuments(u8 taskId)
+{
+    if (!gPaletteFade.active)
+    {
+        CleanupOverworldWindowsAndTilemaps();
+        CB2_InitGameDocuments(CB2_ReturnToField);
+        DestroyTask(taskId);
+    }
+}
+
+void ItemUseOutOfBattle_GameDocuments(u8 taskId)
+{
+    if (gTasks[taskId].tUsingRegisteredKeyItem != TRUE)
+    {
+        gBagMenu->newScreenCallback = CB2_OpenGameDocumentsFromBag;
+        Task_FadeAndCloseBagMenu(taskId);
+    }
+    else
+    {
+        gFieldCallback = FieldCB_ReturnToFieldNoScript;
+        FadeScreen(FADE_TO_BLACK, 0);
+        gTasks[taskId].func = Task_OpenRegisteredGameDocuments;
     }
 }
 

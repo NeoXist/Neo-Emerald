@@ -37,8 +37,7 @@ Route134_EventScript_Hudson::
 	end
 
 Route134_EventScript_Reyna::
-	trainerbattle_single TRAINER_REYNA, Route134_Text_ReynaIntro, Route134_Text_ReynaDefeat
-	msgbox Route134_Text_ReynaPostBattle, MSGBOX_AUTOCLOSE
+	msgbox Route134_Text_ReynaMovedToGym, MSGBOX_NPC
 	end
 
 Route134_EventScript_Marley::

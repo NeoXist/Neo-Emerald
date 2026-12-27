@@ -138,8 +138,14 @@ static const struct HealLocation sHealLocations[NUM_HEAL_LOCATIONS - 1] = {
     },
 };
 
-static const u16 sWhiteoutRespawnHealCenterMapIdxs[][2] = {
+#define DEFAULT_POKEMON_CENTER_X 7
+#define DEFAULT_POKEMON_CENTER_Y 4
+
+static const u16 sWhiteoutRespawnHealCenterMapIdxs[][4] = {
 };
+
+#undef DEFAULT_POKEMON_CENTER_X
+#undef DEFAULT_POKEMON_CENTER_Y
 
 static const u8 sWhiteoutRespawnHealerNpcIds[] = {
 };

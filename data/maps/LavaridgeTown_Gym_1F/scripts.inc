@@ -44,11 +44,11 @@ LavaridgeTown_Gym_1F_EventScript_EndCheckBuryTrainers::
 	return
 
 LavaridgeTown_Gym_1F_EventScript_Flannery::
-	trainerbattle_single TRAINER_FLANNERY_1, LavaridgeTown_Gym_1F_Text_FlanneryIntro, LavaridgeTown_Gym_1F_Text_FlanneryDefeat, LavaridgeTown_Gym_1F_EventScript_FlanneryDefeated, NO_MUSIC
+	trainerbattle_single TRAINER_FLANNERY_1, LavaridgeTown_Gym_1F_Text_ArgilIntro, LavaridgeTown_Gym_1F_Text_ArgilDefeat, LavaridgeTown_Gym_1F_EventScript_FlanneryDefeated, NO_MUSIC
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, LavaridgeTown_Gym_1F_EventScript_FlanneryRematch
-	goto_if_unset FLAG_RECEIVED_TM_OVERHEAT, LavaridgeTown_Gym_1F_EventScript_GiveOverheat2
-	msgbox LavaridgeTown_Gym_1F_Text_FlanneryPostBattle, MSGBOX_DEFAULT
+	goto_if_unset FLAG_RECEIVED_TM_OVERHEAT, LavaridgeTown_Gym_1F_EventScript_GiveBulldoze2
+	msgbox LavaridgeTown_Gym_1F_Text_ArgilPostBattle, MSGBOX_DEFAULT
 	release
 	end
 
@@ -59,18 +59,18 @@ LavaridgeTown_Gym_1F_EventScript_FlanneryDefeated::
 	msgbox LavaridgeTown_Gym_1F_Text_ExplainHeatBadgeTakeThis, MSGBOX_DEFAULT
 	setflag FLAG_WHITEOUT_TO_LAVARIDGE
 	setflag FLAG_DEFEATED_LAVARIDGE_GYM
-	setflag FLAG_BADGE04_GET
+	setflag FLAG_BADGE03_GET
 	addvar VAR_PETALBURG_GYM_STATE, 1
 	call_if_eq VAR_PETALBURG_GYM_STATE, 6, Common_EventScript_ReadyPetalburgGymForBattle
 	setvar VAR_0x8008, 4
 	call Common_EventScript_SetGymTrainers
 	setflag FLAG_HIDE_VERDANTURF_TOWN_WANDAS_HOUSE_WALLY
 	setvar VAR_LAVARIDGE_TOWN_STATE, 1
-	call LavaridgeTown_Gym_1F_EventScript_GiveOverheat
+	call LavaridgeTown_Gym_1F_EventScript_GiveBulldoze
 	closemessage
 	delay 30
 	playfanfare MUS_REGISTER_MATCH_CALL
-	msgbox LavaridgeTown_Gym_1F_Text_RegisteredFlannery, MSGBOX_DEFAULT
+	msgbox LavaridgeTown_Gym_1F_Text_RegisteredArgil, MSGBOX_DEFAULT
 	waitfanfare
 	closemessage
 	delay 30
@@ -78,18 +78,18 @@ LavaridgeTown_Gym_1F_EventScript_FlanneryDefeated::
 	release
 	end
 
-LavaridgeTown_Gym_1F_EventScript_GiveOverheat2::
-	giveitem ITEM_TM_OVERHEAT
+LavaridgeTown_Gym_1F_EventScript_GiveBulldoze2::
+	giveitem ITEM_TM_BULLDOZE
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	msgbox LavaridgeTown_Gym_1F_Text_ExplainOverheat, MSGBOX_DEFAULT
+	msgbox LavaridgeTown_Gym_1F_Text_ExplainBulldoze, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_TM_OVERHEAT
 	release
 	end
 
-LavaridgeTown_Gym_1F_EventScript_GiveOverheat::
-	giveitem ITEM_TM_OVERHEAT
+LavaridgeTown_Gym_1F_EventScript_GiveBulldoze::
+	giveitem ITEM_TM_BULLDOZE
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
-	msgbox LavaridgeTown_Gym_1F_Text_ExplainOverheat, MSGBOX_DEFAULT
+	msgbox LavaridgeTown_Gym_1F_Text_ExplainBulldoze, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_TM_OVERHEAT
 	return
 
@@ -160,13 +160,13 @@ LavaridgeTown_Gym_1F_EventScript_GymGuidePostVictory::
 
 LavaridgeTown_Gym_1F_EventScript_LeftGymStatue::
 	lockall
-	goto_if_set FLAG_BADGE04_GET, LavaridgeTown_Gym_1F_EventScript_GymStatueCertified
+	goto_if_set FLAG_BADGE03_GET, LavaridgeTown_Gym_1F_EventScript_GymStatueCertified
 	goto LavaridgeTown_Gym_1F_EventScript_GymStatue
 	end
 
 LavaridgeTown_Gym_1F_EventScript_RightGymStatue::
 	lockall
-	goto_if_set FLAG_BADGE04_GET, LavaridgeTown_Gym_1F_EventScript_GymStatueCertified
+	goto_if_set FLAG_BADGE03_GET, LavaridgeTown_Gym_1F_EventScript_GymStatueCertified
 	goto LavaridgeTown_Gym_1F_EventScript_GymStatue
 	end
 
@@ -397,3 +397,29 @@ LavaridgeTown_Gym_1F_Text_FlanneryRematchNeedTwoMons:
 	.string "that can battle?\p"
 	.string "I hate to say this, but when you come\n"
 	.string "see me, bring at least two POKéMON.$"
+
+LavaridgeTown_Gym_1F_Text_ArgilIntro:
+	.string "I'm ARGIL, the GYM LEADER of\n"
+	.string "LAVARIDGE TOWN.\p"
+	.string "My STEEL- and ELECTRIC-type POKéMON\n"
+	.string "are forged in volcanic heat.\p"
+	.string "Let's see if you can withstand the\n"
+	.string "pressure!$"
+
+LavaridgeTown_Gym_1F_Text_ArgilDefeat:
+	.string "Impressive! You've tempered your\n"
+	.string "team into something remarkable.\p"
+	.string "You deserve this BADGE and TM.$"
+
+LavaridgeTown_Gym_1F_Text_ExplainBulldoze:
+	.string "That TM51 contains BULLDOZE.\p"
+	.string "It damages the foe and lowers their\n"
+	.string "SPEED. Useful for slowing threats!$"
+
+LavaridgeTown_Gym_1F_Text_RegisteredArgil:
+	.string "Registered GYM LEADER ARGIL\n"
+	.string "in the POKéNAV.$"
+
+LavaridgeTown_Gym_1F_Text_ArgilPostBattle:
+	.string "Keep training hard. The next GYM in\n"
+	.string "MAUVILLE CITY awaits you!$"

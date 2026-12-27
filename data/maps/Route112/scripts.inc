@@ -102,8 +102,7 @@ Route112_EventScript_Bryant::
 	end
 
 Route112_EventScript_Shayla::
-	trainerbattle_single TRAINER_SHAYLA, Route112_Text_ShaylaIntro, Route112_Text_ShaylaDefeat
-	msgbox Route112_Text_ShaylaPostBattle, MSGBOX_AUTOCLOSE
+	msgbox Route112_Text_ShaylaMovedToGym, MSGBOX_NPC
 	end
 
 Route112_Text_LeaderGoingToAwakenThing:

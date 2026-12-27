@@ -74,10 +74,10 @@ MauvilleCity_Gym_EventScript_DeactivatePuzzle::
 	end
 
 MauvilleCity_Gym_EventScript_Wattson::
-	trainerbattle_single TRAINER_WATTSON_1, MauvilleCity_Gym_Text_WattsonIntro, MauvilleCity_Gym_Text_WattsonDefeat, MauvilleCity_Gym_EventScript_WattsonDefeated, NO_MUSIC
+	trainerbattle_single TRAINER_WATTSON_1, MauvilleCity_Gym_Text_ShaylaIntro, MauvilleCity_Gym_Text_ShaylaDefeat, MauvilleCity_Gym_EventScript_WattsonDefeated, NO_MUSIC
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_Gym_EventScript_WattsonRematch
-	goto_if_unset FLAG_RECEIVED_TM_SHOCK_WAVE, MauvilleCity_Gym_EventScript_GiveShockWave2
+	goto_if_unset FLAG_RECEIVED_TM_GIGA_DRAIN, MauvilleCity_Gym_EventScript_GiveGigaDrain2
 	goto_if_eq VAR_NEW_MAUVILLE_STATE, 2, MauvilleCity_Gym_EventScript_CompletedNewMauville
 	msgbox MauvilleCity_Gym_Text_WattsonPostBattle, MSGBOX_DEFAULT
 	release
@@ -91,7 +91,7 @@ MauvilleCity_Gym_EventScript_WattsonDefeated::
 	setvar VAR_SLATEPORT_OUTSIDE_MUSEUM_STATE, 3
 	clearflag FLAG_HIDE_VERDANTURF_TOWN_SCOTT
 	setflag FLAG_DEFEATED_MAUVILLE_GYM
-	setflag FLAG_BADGE03_GET
+	setflag FLAG_BADGE04_GET
 	addvar VAR_PETALBURG_GYM_STATE, 1
 	call_if_eq VAR_PETALBURG_GYM_STATE, 6, Common_EventScript_ReadyPetalburgGymForBattle
 	setvar VAR_0x8008, 3
@@ -99,11 +99,11 @@ MauvilleCity_Gym_EventScript_WattsonDefeated::
 	special MauvilleGymDeactivatePuzzle
 	special DrawWholeMapView
 	playse SE_UNLOCK
-	call MauvilleCity_Gym_EventScript_GiveShockWave
+	call MauvilleCity_Gym_EventScript_GiveGigaDrain
 	closemessage
 	delay 30
 	playfanfare MUS_REGISTER_MATCH_CALL
-	msgbox MauvilleCity_Gym_Text_RegisteredWattson, MSGBOX_DEFAULT
+	msgbox MauvilleCity_Gym_Text_RegisteredShayla, MSGBOX_DEFAULT
 	waitfanfare
 	closemessage
 	delay 30
@@ -111,19 +111,19 @@ MauvilleCity_Gym_EventScript_WattsonDefeated::
 	release
 	end
 
-MauvilleCity_Gym_EventScript_GiveShockWave2::
-	giveitem ITEM_TM_SHOCK_WAVE
+MauvilleCity_Gym_EventScript_GiveGigaDrain2::
+	giveitem ITEM_TM_GIGA_DRAIN
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	msgbox MauvilleCity_Gym_Text_ExplainShockWave, MSGBOX_DEFAULT
-	setflag FLAG_RECEIVED_TM_SHOCK_WAVE
+	msgbox MauvilleCity_Gym_Text_ExplainGigaDrain, MSGBOX_DEFAULT
+	setflag FLAG_RECEIVED_TM_GIGA_DRAIN
 	release
 	end
 
-MauvilleCity_Gym_EventScript_GiveShockWave::
-	giveitem ITEM_TM_SHOCK_WAVE
+MauvilleCity_Gym_EventScript_GiveGigaDrain::
+	giveitem ITEM_TM_GIGA_DRAIN
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
-	msgbox MauvilleCity_Gym_Text_ExplainShockWave, MSGBOX_DEFAULT
-	setflag FLAG_RECEIVED_TM_SHOCK_WAVE
+	msgbox MauvilleCity_Gym_Text_ExplainGigaDrain, MSGBOX_DEFAULT
+	setflag FLAG_RECEIVED_TM_GIGA_DRAIN
 	return
 
 MauvilleCity_Gym_EventScript_CompletedNewMauville::
@@ -236,13 +236,13 @@ MauvilleCity_Gym_EventScript_GymGuidePostVictory::
 
 MauvilleCity_Gym_EventScript_LeftGymStatue::
 	lockall
-	goto_if_set FLAG_BADGE03_GET, MauvilleCity_Gym_EventScript_GymStatueCertified
+	goto_if_set FLAG_BADGE04_GET, MauvilleCity_Gym_EventScript_GymStatueCertified
 	goto MauvilleCity_Gym_EventScript_GymStatue
 	end
 
 MauvilleCity_Gym_EventScript_RightGymStatue::
 	lockall
-	goto_if_set FLAG_BADGE03_GET, MauvilleCity_Gym_EventScript_GymStatueCertified
+	goto_if_set FLAG_BADGE04_GET, MauvilleCity_Gym_EventScript_GymStatueCertified
 	goto MauvilleCity_Gym_EventScript_GymStatue
 	end
 
@@ -418,4 +418,25 @@ MauvilleCity_Gym_Text_WattsonRematchNeedTwoMons:
 	.string "You've only one POKéMON with you!\p"
 	.string "Come see me with two or more\n"
 	.string "POKéMON, all right?$"
+
+MauvilleCity_Gym_Text_ShaylaIntro:
+	.string "I'm SHAYLA, the GYM LEADER of\n"
+	.string "MAUVILLE CITY.\p"
+	.string "My GRASS-type POKéMON thrive in\n"
+	.string "this city's energy.\p"
+	.string "Let's see how you handle nature's\n"
+	.string "fury!$"
+
+MauvilleCity_Gym_Text_ShaylaDefeat:
+	.string "You've got real talent!\n"
+	.string "Take this BADGE and TM.$"
+
+MauvilleCity_Gym_Text_ExplainGigaDrain:
+	.string "That TM19 contains GIGA DRAIN.\p"
+	.string "It drains HP from the foe to heal\n"
+	.string "your POKéMON. Perfect for GRASS types!$"
+
+MauvilleCity_Gym_Text_RegisteredShayla:
+	.string "Registered GYM LEADER SHAYLA\n"
+	.string "in the POKéNAV.$"
 

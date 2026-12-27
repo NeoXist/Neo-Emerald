@@ -2558,4 +2558,11 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .description = COMPOUND_STRING("Fires Tar Shot when hit."),
         .aiRating = 5,
     },
+
+    [ABILITY_MIGHTY_JAW] =
+    {
+        .name = _("Mighty Jaw"),
+        .description = COMPOUND_STRING("Biting moves hit harder and lower the foe's Attack and Sp. Atk."),
+        .aiRating = 8,
+    },
 };

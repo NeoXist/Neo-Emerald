@@ -31,6 +31,7 @@
 #include "party_menu.h"
 #include "pokedex.h"
 #include "pokenav.h"
+#include "progress_hint.h"
 #include "safari_zone.h"
 #include "save.h"
 #include "scanline_effect.h"
@@ -86,6 +87,7 @@ COMMON_DATA bool8 (*gMenuCallback)(void) = NULL;
 // EWRAM
 EWRAM_DATA static u8 sSafariBallsWindowId = 0;
 EWRAM_DATA static u8 sBattlePyramidFloorWindowId = 0;
+EWRAM_DATA static u8 sProgressHintWindowId = WINDOW_NONE;
 EWRAM_DATA static u8 sStartMenuCursorPos = 0;
 EWRAM_DATA static u8 sNumStartMenuActions = 0;
 EWRAM_DATA static u8 sCurrentStartMenuActions[9] = {0};
@@ -187,6 +189,18 @@ static const struct WindowTemplate sWindowTemplate_PyramidPeak = {
     .baseBlock = 0x8
 };
 
+static const struct WindowTemplate sWindowTemplate_ProgressHint = {
+    .bg = 0,
+    .tilemapLeft = 0,
+    .tilemapTop = 17,
+    .width = 30,
+    .height = 3,
+    .paletteNum = 15,
+    .baseBlock = 0x180
+};
+
+static const u8 sText_ProgressHintLabel[] = _("NEXT STEP");
+
 static const u8 sText_MenuDebug[] = _("DEBUG");
 
 static const struct MenuAction sStartMenuItems[] =
@@ -258,7 +272,9 @@ static void BuildBattlePyramidStartMenu(void);
 static void BuildMultiPartnerRoomStartMenu(void);
 static void ShowSafariBallsWindow(void);
 static void ShowPyramidFloorWindow(void);
+static void ShowProgressHintWindow(void);
 static void RemoveExtraStartMenuWindows(void);
+static bool8 ShouldShowProgressHint(void);
 static bool32 PrintStartMenuActions(s8 *pIndex, u32 count);
 static bool32 InitStartMenuStep(void);
 static void InitStartMenu(void);
@@ -472,6 +488,37 @@ static void ShowPyramidFloorWindow(void)
     CopyWindowToVram(sBattlePyramidFloorWindowId, COPYWIN_GFX);
 }
 
+static bool8 ShouldShowProgressHint(void)
+{
+    if (IsOverworldLinkActive())
+        return FALSE;
+    if (InUnionRoom())
+        return FALSE;
+    if (GetSafariZoneFlag())
+        return FALSE;
+    if (InBattlePike())
+        return FALSE;
+    if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
+        return FALSE;
+    if (InMultiPartnerRoom())
+        return FALSE;
+    return TRUE;
+}
+
+static void ShowProgressHintWindow(void)
+{
+    if (!ShouldShowProgressHint())
+        return;
+
+    sProgressHintWindowId = AddWindow(&sWindowTemplate_ProgressHint);
+    PutWindowTilemap(sProgressHintWindowId);
+    DrawStdWindowFrame(sProgressHintWindowId, FALSE);
+    FillWindowPixelBuffer(sProgressHintWindowId, PIXEL_FILL(1));
+    AddTextPrinterParameterized(sProgressHintWindowId, FONT_NORMAL, sText_ProgressHintLabel, 4, 1, TEXT_SKIP_DRAW, NULL);
+    AddTextPrinterParameterized(sProgressHintWindowId, FONT_NORMAL, GetProgressHintText(), 4, 17, TEXT_SKIP_DRAW, NULL);
+    CopyWindowToVram(sProgressHintWindowId, COPYWIN_FULL);
+}
+
 static void RemoveExtraStartMenuWindows(void)
 {
     if (GetSafariZoneFlag())
@@ -484,6 +531,12 @@ static void RemoveExtraStartMenuWindows(void)
     {
         ClearStdWindowAndFrameToTransparent(sBattlePyramidFloorWindowId, FALSE);
         RemoveWindow(sBattlePyramidFloorWindowId);
+    }
+    if (sProgressHintWindowId != WINDOW_NONE)
+    {
+        ClearStdWindowAndFrameToTransparent(sProgressHintWindowId, FALSE);
+        RemoveWindow(sProgressHintWindowId);
+        sProgressHintWindowId = WINDOW_NONE;
     }
 }
 
@@ -542,6 +595,7 @@ static bool32 InitStartMenuStep(void)
             ShowSafariBallsWindow();
         if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
             ShowPyramidFloorWindow();
+        ShowProgressHintWindow();
         sInitStartMenuData[0]++;
         break;
     case 4:

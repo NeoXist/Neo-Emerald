@@ -63,27 +63,20 @@ EverGrandeCity_DrakesRoom_EventScript_Defeated::
 	end
 
 EverGrandeCity_DrakesRoom_Text_IntroSpeech:
-	.string "I am the last of the POKéMON LEAGUE\n"
-	.string "ELITE FOUR, DRAKE the DRAGON master!\p"
-	.string "In their natural state, POKéMON are\n"
-	.string "wild living things. They are free.\p"
-	.string "At times, they hinder us.\n"
-	.string "At times, they help us.\p"
-	.string "For us to battle with POKéMON as\n"
-	.string "partners, do you know what it takes?\p"
-	.string "Do you know what is needed?\p"
-	.string "If you don't, then you will never\n"
-	.string "prevail over me!$"
+	.string "I am STEVEN, the last of the\n"
+	.string "ELITE FOUR.\p"
+	.string "My GROUND-, STEEL-, and ROCK-type\n"
+	.string "POKéMON are as unbreakable as stone.\p"
+	.string "Show me the strength of your conviction!$"
 
 EverGrandeCity_DrakesRoom_Text_Defeat:
-	.string "Superb, it should be said.$"
+	.string "Impressive… You've cracked through\n"
+	.string "my defenses.$"
 
 EverGrandeCity_DrakesRoom_Text_PostBattleSpeech:
 	.string "You deserve every credit for coming\n"
-	.string "this far as a TRAINER of POKéMON.\p"
-	.string "You do seem to know what is needed.\p"
-	.string "Yes, what a TRAINER needs is a\n"
-	.string "virtuous heart.\p"
+	.string "this far.\p"
+	.string "The CHAMPION awaits beyond this door.\p"
 	.string "POKéMON touch the good hearts of\n"
 	.string "TRAINERS and learn good from wrong.\p"
 	.string "They touch the good hearts of\n"

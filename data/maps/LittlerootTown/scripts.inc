@@ -899,6 +899,14 @@ LittlerootTown_EventScript_GiveRunningShoes::
 	waitfanfare
 	setflag FLAG_RECEIVED_RUNNING_SHOES
 	msgbox LittlerootTown_Text_ExplainRunningShoes, MSGBOX_DEFAULT
+	giveitem ITEM_GAME_DOCUMENTS
+	goto_if_eq VAR_RESULT, FALSE, LittlerootTown_EventScript_GameDocumentsAlreadyHave
+	playfanfare MUS_OBTAIN_KEY_ITEM
+	message LittlerootTown_Text_ObtainedGameDocuments
+	waitfanfare
+LittlerootTown_EventScript_GameDocumentsAlreadyHave:
+	msgbox LittlerootTown_Text_ExplainGameDocuments, MSGBOX_DEFAULT
+	setflag FLAG_HEARD_GAME_DOCUMENTS_TIP
 	msgbox LittlerootTown_Text_ComeHomeIfAnythingHappens, MSGBOX_DEFAULT
 	closemessage
 	delay 30
@@ -941,6 +949,19 @@ LittlerootTown_Text_ExplainRunningShoes:
 	.string "RUNNING SHOES to run extra-fast!\p"
 	.string "“Slip on these RUNNING SHOES and race\n"
 	.string "in the great outdoors!”$"
+
+LittlerootTown_Text_ObtainedGameDocuments:
+	.string "{PLAYER} received the\n"
+	.string "GAME DOCUMENTS from MOM.$"
+
+LittlerootTown_Text_ExplainGameDocuments:
+	.string "MOM: I packed something else for your\n"
+	.string "trip, too.\p"
+	.string "Those GAME DOCUMENTS list what's\n"
+	.string "different in this region—new ABILITIES,\l"
+	.string "POKéMON changes, and other tips.\p"
+	.string "Open KEY ITEMS in your BAG and use\n"
+	.string "them whenever you're curious!$"
 
 LittlerootTown_Text_ComeHomeIfAnythingHappens:
 	.string "… … … … … … … …\n"

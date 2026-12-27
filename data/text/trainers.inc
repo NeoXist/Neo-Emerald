@@ -1610,6 +1610,12 @@ Route112_Text_ShaylaPostBattle:
 	.string "a rematch right now…\l"
 	.string "But it's all right if you're busy.$"
 
+Route112_Text_ShaylaMovedToGym:
+	.string "SHAYLA: I'm the GYM LEADER of\n"
+	.string "MAUVILLE CITY now!\p"
+	.string "Come challenge me at the GYM if\n"
+	.string "you want a real battle!$"
+
 Route113_Text_JaylenIntro:
 	.string "Can you guess why it's so cool\n"
 	.string "around here?$"
@@ -4767,6 +4773,12 @@ Route134_Text_ReynaPostBattle:
 	.string "You won, all right!\p"
 	.string "I'll work my way back up by taking on\n"
 	.string "TRAINERS I happen to meet!$"
+
+Route134_Text_ReynaMovedToGym:
+	.string "REYNA: I've taken over the GYM in\n"
+	.string "FORTREE VILLAGE!\p"
+	.string "Stop by if you're ready for a\n"
+	.string "BUG-type challenge!$"
 
 Route134_Text_HudsonIntro:
 	.string "Listen, have you seen another SAILOR\n"

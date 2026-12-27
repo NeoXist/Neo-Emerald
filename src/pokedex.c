@@ -1327,7 +1327,7 @@ static const u8 sSearchMovementMap_ShiftHoennDex[SEARCH_COUNT][4] =
 static const struct SearchOptionText sDexModeOptions[] =
 {
     [DEX_MODE_HOENN]     = {gText_DexHoennDescription, gText_DexHoennTitle},
-    [DEX_MODE_NEO_HOENN] = {gText_DexNeoHoennDescription, gText_DexNeoHoennTitle},
+    [DEX_MODE_ELYSIAN] = {gText_DexElysianDescription, gText_DexElysianTitle},
     [DEX_MODE_NATIONAL]  = {gText_DexNatDescription,   gText_DexNatTitle},
     {},
 };
@@ -1398,7 +1398,7 @@ static const struct SearchOptionText sDexSearchTypeOptions[] =
     {},
 };
 
-static const u8 sPokedexModes[] = {DEX_MODE_HOENN, DEX_MODE_NEO_HOENN, DEX_MODE_NATIONAL};
+static const u8 sPokedexModes[] = {DEX_MODE_HOENN, DEX_MODE_ELYSIAN, DEX_MODE_NATIONAL};
 static const u8 sOrderOptions[] =
 {
     ORDER_NUMERICAL,
@@ -1507,7 +1507,7 @@ void ResetPokedex(void)
     sLastSelectedPokemon = 0;
     sPokeBallRotation = POKEBALL_ROTATION_TOP;
     gUnusedPokedexU8 = 0;
-    gSaveBlock2Ptr->pokedex.mode = DEX_MODE_NEO_HOENN;
+    gSaveBlock2Ptr->pokedex.mode = DEX_MODE_ELYSIAN;
     gSaveBlock2Ptr->pokedex.order = 0;
     gSaveBlock2Ptr->pokedex.nationalMagic = 0;
     gSaveBlock2Ptr->pokedex.unknown2 = 0;
@@ -1551,8 +1551,8 @@ static void ResetPokedexView(struct PokedexView *pokedexView)
     pokedexView->pokemonListCount = 0;
     pokedexView->selectedPokemon = 0;
     pokedexView->selectedPokemonBackup = 0;
-    pokedexView->dexMode = DEX_MODE_NEO_HOENN;
-    pokedexView->dexModeBackup = DEX_MODE_NEO_HOENN;
+    pokedexView->dexMode = DEX_MODE_ELYSIAN;
+    pokedexView->dexModeBackup = DEX_MODE_ELYSIAN;
     pokedexView->dexOrder = ORDER_NUMERICAL;
     pokedexView->dexOrderBackup = ORDER_NUMERICAL;
     pokedexView->seenCount = 0;
@@ -1621,15 +1621,15 @@ void CB2_OpenPokedex(void)
         CreateTask(Task_OpenPokedexMainPage, 0);
         sPokedexView->dexMode = gSaveBlock2Ptr->pokedex.mode;
         if (!IsNationalPokedexEnabled())
-            sPokedexView->dexMode = DEX_MODE_NEO_HOENN;
+            sPokedexView->dexMode = DEX_MODE_ELYSIAN;
         sPokedexView->dexOrder = gSaveBlock2Ptr->pokedex.order;
         sPokedexView->selectedPokemon = sLastSelectedPokemon;
         sPokedexView->pokeBallRotation = sPokeBallRotation;
         sPokedexView->selectedScreen = AREA_SCREEN;
         if (!IsNationalPokedexEnabled())
         {
-            sPokedexView->seenCount = GetRegionalPokedexCount(FLAG_GET_SEEN);
-            sPokedexView->ownCount = GetRegionalPokedexCount(FLAG_GET_CAUGHT);
+            sPokedexView->seenCount = GetElysianPokedexCount(FLAG_GET_SEEN);
+            sPokedexView->ownCount = GetElysianPokedexCount(FLAG_GET_CAUGHT);
         }
         else
         {
@@ -1838,7 +1838,7 @@ static void Task_WaitForExitSearch(u8 taskId)
             sPokedexView->selectedPokemon = sPokedexView->selectedPokemonBackup;
             sPokedexView->dexMode = sPokedexView->dexModeBackup;
             if (!IsNationalPokedexEnabled())
-                sPokedexView->dexMode = DEX_MODE_NEO_HOENN;
+                sPokedexView->dexMode = DEX_MODE_ELYSIAN;
             sPokedexView->dexOrder = sPokedexView->dexOrderBackup;
             gTasks[taskId].func = Task_OpenPokedexMainPage;
         }
@@ -1851,7 +1851,7 @@ static void Task_ClosePokedex(u8 taskId)
     {
         gSaveBlock2Ptr->pokedex.mode = sPokedexView->dexMode;
         if (!IsNationalPokedexEnabled())
-            gSaveBlock2Ptr->pokedex.mode = DEX_MODE_NEO_HOENN;
+            gSaveBlock2Ptr->pokedex.mode = DEX_MODE_ELYSIAN;
         gSaveBlock2Ptr->pokedex.order = sPokedexView->dexOrder;
         ClearMonSprites();
         FreeWindowAndBgBuffers();
@@ -2029,7 +2029,7 @@ static void Task_ReturnToPokedexFromSearchResults(u8 taskId)
         sPokedexView->selectedPokemon = sPokedexView->selectedPokemonBackup;
         sPokedexView->dexMode = sPokedexView->dexModeBackup;
         if (!IsNationalPokedexEnabled())
-            sPokedexView->dexMode = DEX_MODE_NEO_HOENN;
+            sPokedexView->dexMode = DEX_MODE_ELYSIAN;
         sPokedexView->dexOrder = sPokedexView->dexOrderBackup;
         gTasks[taskId].func = Task_OpenPokedexMainPage;
         ClearMonSprites();
@@ -2045,7 +2045,7 @@ static void Task_ClosePokedexFromSearchResultsStartMenu(u8 taskId)
         sPokedexView->selectedPokemon = sPokedexView->selectedPokemonBackup;
         sPokedexView->dexMode = sPokedexView->dexModeBackup;
         if (!IsNationalPokedexEnabled())
-            sPokedexView->dexMode = DEX_MODE_NEO_HOENN;
+            sPokedexView->dexMode = DEX_MODE_ELYSIAN;
         sPokedexView->dexOrder = sPokedexView->dexOrderBackup;
         gTasks[taskId].func = Task_ClosePokedex;
     }
@@ -2178,6 +2178,100 @@ static void FreeWindowAndBgBuffers(void)
         Free(tilemapBuffer);
 }
 
+static u16 PokedexListEntryToSpecies(u16 entry)
+{
+    if (sPokedexView != NULL && sPokedexView->dexMode == DEX_MODE_ELYSIAN)
+        return entry;
+
+    return NationalPokedexNumToSpecies(entry);
+}
+
+static void AppendElysianSpeciesToList(u16 species, bool8 ownedOnly)
+{
+    enum NationalDexOrder natDex = SpeciesToNationalPokedexNum(species);
+
+    if (ownedOnly)
+    {
+        if (!GetSetPokedexFlag(natDex, FLAG_GET_CAUGHT))
+            return;
+        sPokedexView->pokedexList[sPokedexView->pokemonListCount].owned = TRUE;
+    }
+    else
+    {
+        if (!GetSetPokedexFlag(natDex, FLAG_GET_SEEN))
+            return;
+        sPokedexView->pokedexList[sPokedexView->pokemonListCount].owned = GetSetPokedexFlag(natDex, FLAG_GET_CAUGHT);
+    }
+
+    sPokedexView->pokedexList[sPokedexView->pokemonListCount].dexNum = species;
+    sPokedexView->pokedexList[sPokedexView->pokemonListCount].seen = TRUE;
+    sPokedexView->pokemonListCount++;
+}
+
+static void AddElysianSpeciesForNationalDex(u16 natDex, bool8 ownedOnly)
+{
+    u16 j;
+
+    for (j = 0; j < ARRAY_COUNT(gPokedexOrder_Elysian); j++)
+    {
+        u16 species = gPokedexOrder_Elysian[j];
+
+        if (SpeciesToNationalPokedexNum(species) == natDex)
+            AppendElysianSpeciesToList(species, ownedOnly);
+    }
+}
+
+static void CreateElysianPokedexList(u8 order)
+{
+    s32 i;
+
+    sPokedexView->pokemonListCount = 0;
+
+    switch (order)
+    {
+    default:
+    case ORDER_NUMERICAL:
+        for (i = 0; i < (s32)ARRAY_COUNT(gPokedexOrder_Elysian); i++)
+        {
+            enum NationalDexOrder natDex = SpeciesToNationalPokedexNum(gPokedexOrder_Elysian[i]);
+
+            sPokedexView->pokedexList[i].dexNum = gPokedexOrder_Elysian[i];
+            sPokedexView->pokedexList[i].seen = GetSetPokedexFlag(natDex, FLAG_GET_SEEN);
+            sPokedexView->pokedexList[i].owned = GetSetPokedexFlag(natDex, FLAG_GET_CAUGHT);
+            if (sPokedexView->pokedexList[i].seen)
+                sPokedexView->pokemonListCount = i + 1;
+        }
+        break;
+    case ORDER_ALPHABETICAL:
+        for (i = 0; i < (s32)ARRAY_COUNT(gPokedexOrder_Alphabetical); i++)
+            AddElysianSpeciesForNationalDex(gPokedexOrder_Alphabetical[i], FALSE);
+        break;
+    case ORDER_HEAVIEST:
+        for (i = ARRAY_COUNT(gPokedexOrder_Weight) - 1; i >= 0; i--)
+            AddElysianSpeciesForNationalDex(gPokedexOrder_Weight[i], TRUE);
+        break;
+    case ORDER_LIGHTEST:
+        for (i = 0; i < (s32)ARRAY_COUNT(gPokedexOrder_Weight); i++)
+            AddElysianSpeciesForNationalDex(gPokedexOrder_Weight[i], TRUE);
+        break;
+    case ORDER_TALLEST:
+        for (i = ARRAY_COUNT(gPokedexOrder_Height) - 1; i >= 0; i--)
+            AddElysianSpeciesForNationalDex(gPokedexOrder_Height[i], TRUE);
+        break;
+    case ORDER_SMALLEST:
+        for (i = 0; i < (s32)ARRAY_COUNT(gPokedexOrder_Height); i++)
+            AddElysianSpeciesForNationalDex(gPokedexOrder_Height[i], TRUE);
+        break;
+    }
+
+    for (i = sPokedexView->pokemonListCount; i < NATIONAL_DEX_COUNT; i++)
+    {
+        sPokedexView->pokedexList[i].dexNum = 0xFFFF;
+        sPokedexView->pokedexList[i].seen = FALSE;
+        sPokedexView->pokedexList[i].owned = FALSE;
+    }
+}
+
 static void CreatePokedexList(u8 dexMode, u8 order)
 {
     u32 vars[3]; //I have no idea why three regular variables are stored in an array, but whatever.
@@ -2188,15 +2282,17 @@ static void CreatePokedexList(u8 dexMode, u8 order)
 
     sPokedexView->pokemonListCount = 0;
 
+    if (dexMode == DEX_MODE_ELYSIAN)
+    {
+        CreateElysianPokedexList(order);
+        return;
+    }
+
     switch (dexMode)
     {
     default:
     case DEX_MODE_HOENN:
-        temp_dexCount = REGIONAL_DEX_COUNT;
-        temp_isHoennDex = TRUE;
-        break;
-    case DEX_MODE_NEO_HOENN:
-        temp_dexCount = NEO_HOENN_DEX_COUNT;
+        temp_dexCount = HOENN_DEX_COUNT;
         temp_isHoennDex = TRUE;
         break;
     case DEX_MODE_NATIONAL:
@@ -2207,7 +2303,7 @@ static void CreatePokedexList(u8 dexMode, u8 order)
         }
         else
         {
-            temp_dexCount = REGIONAL_DEX_COUNT;
+            temp_dexCount = HOENN_DEX_COUNT;
             temp_isHoennDex = TRUE;
         }
         break;
@@ -2437,12 +2533,12 @@ static void CreateMonDexNum(u16 entryNum, u8 left, u8 top, u16 unused)
     u16 dexNum, offset = 2;
 
     dexNum = sPokedexView->pokedexList[entryNum].dexNum;
-    if (sPokedexView->dexMode == DEX_MODE_HOENN)
+    if (sPokedexView->dexMode == DEX_MODE_ELYSIAN)
+        dexNum = entryNum + 1;
+    else if (sPokedexView->dexMode == DEX_MODE_HOENN)
         dexNum = NationalToHoennOrder(dexNum);
-    else if (sPokedexView->dexMode == DEX_MODE_NEO_HOENN)
-        dexNum = NationalToNeoHoennOrder(dexNum);
     memcpy(text, sText_No0000, ARRAY_COUNT(sText_No0000));
-    if (NATIONAL_DEX_COUNT > 999 && sPokedexView->dexMode != DEX_MODE_HOENN && sPokedexView->dexMode != DEX_MODE_NEO_HOENN)
+    if (NATIONAL_DEX_COUNT > 999 && sPokedexView->dexMode != DEX_MODE_HOENN && sPokedexView->dexMode != DEX_MODE_ELYSIAN)
     {
         text[2] = CHAR_0 + dexNum / 1000;
         offset++;
@@ -2466,7 +2562,7 @@ static u8 CreateMonName(u16 num, u8 left, u8 top)
 {
     const u8 *str;
 
-    num = NationalPokedexNumToSpecies(num);
+    num = PokedexListEntryToSpecies(num);
     if (num)
         str = GetSpeciesName(num);
     else
@@ -2783,7 +2879,7 @@ static u32 CreatePokedexMonSprite(u16 num, s16 x, s16 y)
             gSprites[spriteId].oam.priority = 3;
             gSprites[spriteId].data[0] = 0;
             gSprites[spriteId].data[1] = i;
-            gSprites[spriteId].data[2] = NationalPokedexNumToSpecies(num);
+            gSprites[spriteId].data[2] = PokedexListEntryToSpecies(num);
             sPokedexView->monSpriteIds[i] = spriteId;
             return spriteId;
         }
@@ -2920,7 +3016,10 @@ static void CreateInterfaceSprites(u8 page)
             StartSpriteAnim(&gSprites[spriteId], 1);
 
             // Hoenn seen value - 100s
-            seenOwnedCount = GetRegionalPokedexCount(FLAG_GET_SEEN);
+            if (sPokedexView->dexMode == DEX_MODE_ELYSIAN)
+                seenOwnedCount = GetElysianPokedexCount(FLAG_GET_SEEN);
+            else
+                seenOwnedCount = GetRegionalPokedexCount(FLAG_GET_SEEN);
             drawNextDigit = FALSE;
             spriteId = CreateSprite(&sNationalDexSeenOwnNumberSpriteTemplate, counterX100s, 45, 1);
             digitNum = seenOwnedCount / 100;
@@ -2977,7 +3076,10 @@ static void CreateInterfaceSprites(u8 page)
             digitNum = ((sPokedexView->seenCount % 1000) % 100) % 10;
             StartSpriteAnim(&gSprites[spriteId], digitNum);
 
-            seenOwnedCount = GetRegionalPokedexCount(FLAG_GET_CAUGHT);
+            if (sPokedexView->dexMode == DEX_MODE_ELYSIAN)
+                seenOwnedCount = GetElysianPokedexCount(FLAG_GET_CAUGHT);
+            else
+                seenOwnedCount = GetRegionalPokedexCount(FLAG_GET_CAUGHT);
 
             // Hoenn owned value - 100s
             drawNextDigit = FALSE;
@@ -3304,7 +3406,7 @@ static void Task_LoadInfoScreen(u8 taskId)
         FillWindowPixelBuffer(WIN_INFO, PIXEL_FILL(0));
         PutWindowTilemap(WIN_INFO);
         PutWindowTilemap(WIN_FOOTPRINT);
-        DrawFootprint(WIN_FOOTPRINT, NationalPokedexNumToSpecies(sPokedexListItem->dexNum));
+        DrawFootprint(WIN_FOOTPRINT, PokedexListEntryToSpecies(sPokedexListItem->dexNum));
         CopyWindowToVram(WIN_FOOTPRINT, COPYWIN_GFX);
         gMain.state++;
         break;
@@ -3318,7 +3420,7 @@ static void Task_LoadInfoScreen(u8 taskId)
         gMain.state++;
         break;
     case 4:
-        PrintMonInfo(sPokedexListItem->dexNum, (sPokedexView->dexMode == DEX_MODE_HOENN || sPokedexView->dexMode == DEX_MODE_NEO_HOENN) ? FALSE : TRUE, sPokedexListItem->owned, 0);
+        PrintMonInfo(sPokedexListItem->dexNum, (sPokedexView->dexMode == DEX_MODE_HOENN || sPokedexView->dexMode == DEX_MODE_ELYSIAN) ? FALSE : TRUE, sPokedexListItem->owned, 0);
         if (!sPokedexListItem->owned)
             LoadPalette(&gPlttBufferUnfaded[BG_PLTT_ID(0) + 1], BG_PLTT_ID(3) + 1, PLTT_SIZEOF(16 - 1));
         CopyWindowToVram(WIN_INFO, COPYWIN_FULL);
@@ -3366,7 +3468,7 @@ static void Task_LoadInfoScreen(u8 taskId)
             if (!gTasks[taskId].tSkipCry)
             {
                 StopCryAndClearCrySongs();
-                PlayCry_NormalNoDucking(NationalPokedexNumToSpecies(sPokedexListItem->dexNum), 0, CRY_VOLUME_RS, CRY_PRIORITY_NORMAL);
+                PlayCry_NormalNoDucking(PokedexListEntryToSpecies(sPokedexListItem->dexNum), 0, CRY_VOLUME_RS, CRY_PRIORITY_NORMAL);
             }
             else
             {
@@ -3546,7 +3648,7 @@ static void Task_LoadAreaScreen(u8 taskId)
         gMain.state++;
         break;
     case 2:
-        DisplayPokedexAreaScreen(NationalPokedexNumToSpecies(sPokedexListItem->dexNum), &sPokedexView->screenSwitchState, gAreaTimeOfDay, DEX_SHOW_AREA_SCREEN);
+        DisplayPokedexAreaScreen(PokedexListEntryToSpecies(sPokedexListItem->dexNum), &sPokedexView->screenSwitchState, gAreaTimeOfDay, DEX_SHOW_AREA_SCREEN);
         SetVBlankCallback(gPokedexVBlankCB);
         sPokedexView->screenSwitchState = 0;
         gMain.state = 0;
@@ -3571,7 +3673,7 @@ static void Task_ReloadAreaScreen(u8 taskId)
         gMain.state++;
         break;
     case 2:
-        DisplayPokedexAreaScreen(NationalPokedexNumToSpecies(sPokedexListItem->dexNum), &sPokedexView->screenSwitchState, gAreaTimeOfDay, DEX_UPDATE_AREA_SCREEN);
+        DisplayPokedexAreaScreen(PokedexListEntryToSpecies(sPokedexListItem->dexNum), &sPokedexView->screenSwitchState, gAreaTimeOfDay, DEX_UPDATE_AREA_SCREEN);
         gMain.state = 0;
         gTasks[taskId].func = Task_WaitForAreaScreenInput;
         break;
@@ -3721,7 +3823,7 @@ static void Task_HandleCryScreenInput(u8 taskId)
     if (JOY_NEW(A_BUTTON))
     {
         LoadPlayArrowPalette(TRUE);
-        CryScreenPlayButton(NationalPokedexNumToSpecies(sPokedexListItem->dexNum));
+        CryScreenPlayButton(PokedexListEntryToSpecies(sPokedexListItem->dexNum));
         return;
     }
     else if (!gPaletteFade.active)
@@ -4200,14 +4302,22 @@ static void PrintMonInfo(u32 num, u32 value, u32 owned, u32 newEntry)
 
     if (newEntry)
         PrintInfoScreenText(gText_PokedexRegistration, GetStringCenterAlignXOffset(FONT_NORMAL, gText_PokedexRegistration, DISPLAY_WIDTH), 0);
-    if (value == 0)
-        value = NationalToRegionalOrder(num);
+    if (sPokedexView != NULL && sPokedexView->dexMode == DEX_MODE_ELYSIAN)
+    {
+        species = (u16)num;
+        value = SpeciesToElysianOrder(species);
+    }
     else
-        value = num;
+    {
+        if (value == 0)
+            value = NationalToRegionalOrder(num);
+        else
+            value = num;
+        species = NationalPokedexNumToSpecies(num);
+    }
 
     ConvertIntToDecimalStringN(StringCopy(str, gText_NumberClear01), value, STR_CONV_MODE_LEADING_ZEROS, digitCount);
     PrintInfoScreenText(str, 0x60, 0x19);
-    species = NationalPokedexNumToSpecies(num);
     if (species)
         name = GetSpeciesName(species);
     else
@@ -4734,7 +4844,7 @@ static u8 PrintCryScreenSpeciesName(u8 windowId, u16 num, u8 left, u8 top)
 
     for (i = 0; i < ARRAY_COUNT(str); i++)
         str[i] = EOS;
-    num = NationalPokedexNumToSpecies(num);
+    num = PokedexListEntryToSpecies(num);
     switch (num)
     {
     default:
@@ -4911,31 +5021,31 @@ static u32 GetPokedexMonPersonality(u16 species)
 
 u16 CreateMonSpriteFromNationalDexNumber(enum NationalDexOrder nationalNum, s16 x, s16 y, u16 paletteSlot)
 {
-    nationalNum = NationalPokedexNumToSpecies(nationalNum);
+    nationalNum = (enum NationalDexOrder)PokedexListEntryToSpecies(nationalNum);
     return CreateMonPicSprite(nationalNum, FALSE, GetPokedexMonPersonality(nationalNum), TRUE, x, y, paletteSlot, TAG_NONE);
 }
 
 static u16 GetPokemonScaleFromNationalDexNumber(u16 nationalNum)
 {
-    nationalNum = NationalPokedexNumToSpecies(nationalNum);
+    nationalNum = PokedexListEntryToSpecies(nationalNum);
     return gSpeciesInfo[nationalNum].pokemonScale;
 }
 
 static u16 GetPokemonOffsetFromNationalDexNumber(u16 nationalNum)
 {
-    nationalNum = NationalPokedexNumToSpecies(nationalNum);
+    nationalNum = PokedexListEntryToSpecies(nationalNum);
     return gSpeciesInfo[nationalNum].pokemonOffset;
 }
 
 static u16 GetTrainerScaleFromNationalDexNumber(u16 nationalNum)
 {
-    nationalNum = NationalPokedexNumToSpecies(nationalNum);
+    nationalNum = PokedexListEntryToSpecies(nationalNum);
     return gSpeciesInfo[nationalNum].trainerScale;
 }
 
 static u16 GetTrainerOffsetFromNationalDexNumber(u16 nationalNum)
 {
-    nationalNum = NationalPokedexNumToSpecies(nationalNum);
+    nationalNum = PokedexListEntryToSpecies(nationalNum);
     return gSpeciesInfo[nationalNum].trainerOffset;
 }
 
@@ -4970,7 +5080,7 @@ static int DoPokedexSearch(u8 dexMode, u8 order, u8 abcGroup, enum BodyColor bod
         {
             u8 firstLetter;
 
-            species = NationalPokedexNumToSpecies(sPokedexView->pokedexList[i].dexNum);
+            species = PokedexListEntryToSpecies(sPokedexView->pokedexList[i].dexNum);
             firstLetter = GetSpeciesName(species)[0];
             if (LETTER_IN_RANGE_UPPER(firstLetter, abcGroup) || LETTER_IN_RANGE_LOWER(firstLetter, abcGroup))
             {
@@ -4986,7 +5096,7 @@ static int DoPokedexSearch(u8 dexMode, u8 order, u8 abcGroup, enum BodyColor bod
     {
         for (i = 0, resultsCount = 0; i < sPokedexView->pokemonListCount; i++)
         {
-            species = NationalPokedexNumToSpecies(sPokedexView->pokedexList[i].dexNum);
+            species = PokedexListEntryToSpecies(sPokedexView->pokedexList[i].dexNum);
 
             if (bodyColor == gSpeciesInfo[species].bodyColor)
             {
@@ -5012,7 +5122,7 @@ static int DoPokedexSearch(u8 dexMode, u8 order, u8 abcGroup, enum BodyColor bod
             {
                 if (sPokedexView->pokedexList[i].owned)
                 {
-                    species = NationalPokedexNumToSpecies(sPokedexView->pokedexList[i].dexNum);
+                    species = PokedexListEntryToSpecies(sPokedexView->pokedexList[i].dexNum);
 
                     types[0] = GetSpeciesType(species, 0);
                     types[1] = GetSpeciesType(species, 1);
@@ -5030,7 +5140,7 @@ static int DoPokedexSearch(u8 dexMode, u8 order, u8 abcGroup, enum BodyColor bod
             {
                 if (sPokedexView->pokedexList[i].owned)
                 {
-                    species = NationalPokedexNumToSpecies(sPokedexView->pokedexList[i].dexNum);
+                    species = PokedexListEntryToSpecies(sPokedexView->pokedexList[i].dexNum);
 
                     types[0] = GetSpeciesType(species, 0);
                     types[1] = GetSpeciesType(species, 1);
@@ -5293,7 +5403,7 @@ static void Task_HandleSearchMenuInput(u8 taskId)
                 sPokedexView->selectedPokemonBackup = 0;
                 gSaveBlock2Ptr->pokedex.mode = GetSearchModeSelection(taskId, SEARCH_MODE);
                 if (!IsNationalPokedexEnabled())
-                    gSaveBlock2Ptr->pokedex.mode = DEX_MODE_NEO_HOENN;
+                    gSaveBlock2Ptr->pokedex.mode = DEX_MODE_ELYSIAN;
                 sPokedexView->dexModeBackup = gSaveBlock2Ptr->pokedex.mode;
                 gSaveBlock2Ptr->pokedex.order = GetSearchModeSelection(taskId, SEARCH_ORDER);
                 sPokedexView->dexOrderBackup = gSaveBlock2Ptr->pokedex.order;
@@ -5798,8 +5908,8 @@ static void SetDefaultSearchModeAndOrder(u8 taskId)
     case DEX_MODE_HOENN:
         selected = DEX_MODE_HOENN;
         break;
-    case DEX_MODE_NEO_HOENN:
-        selected = DEX_MODE_NEO_HOENN;
+    case DEX_MODE_ELYSIAN:
+        selected = DEX_MODE_ELYSIAN;
         break;
     case DEX_MODE_NATIONAL:
         selected = DEX_MODE_NATIONAL;

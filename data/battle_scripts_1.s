@@ -7048,6 +7048,17 @@ BattleScript_GooeyActivates::
 BattleScript_GooeyActivatesRet:
 	return
 
+BattleScript_MightyJawActivates::
+	statbuffchange BS_TARGET, STAT_CHANGE_ONLY_CHECKING, BattleScript_MightyJawActivatesRet
+	waitstate
+	call BattleScript_AbilityPopUp
+	swapattackerwithtarget  @ for defiant, mirror armor
+	seteffectsecondary BS_ATTACKER, BS_TARGET, MOVE_EFFECT_ATK_MINUS_1
+	seteffectsecondary BS_ATTACKER, BS_TARGET, MOVE_EFFECT_SP_ATK_MINUS_1
+	swapattackerwithtarget
+BattleScript_MightyJawActivatesRet:
+	return
+
 BattleScript_AbilityStatusEffect::
 	waitstate
 	call BattleScript_AbilityPopUp

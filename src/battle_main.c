@@ -27,6 +27,9 @@
 #include "evolution_scene.h"
 #include "frontier_util.h"
 #include "field_weather.h"
+#include "game_options.h"
+#include "challenge_gimmicks.h"
+#include "constants/game_options.h"
 #include "follower_npc.h"
 #include "graphics.h"
 #include "gpu_regs.h"
@@ -1984,8 +1987,17 @@ u8 CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer 
             SetMonData(&party[i], MON_DATA_HELD_ITEM, &partyData[monIndex].heldItem);
 
             CustomTrainerPartyAssignMoves(&party[i], &partyData[monIndex]);
-            SetMonData(&party[i], MON_DATA_IVS, &(partyData[monIndex].iv));
-            if (partyData[monIndex].ev != NULL)
+            {
+                u32 iv = partyData[monIndex].iv;
+                enum TrainerIvMode ivMode = GameOptions_GetTrainerIvMode();
+
+                if (ivMode == TRAINER_IV_MAX)
+                    iv = TRAINER_IV_ALL_MAX;
+                else if (ivMode == TRAINER_IV_ZERO)
+                    iv = 0;
+                SetMonData(&party[i], MON_DATA_IVS, &iv);
+            }
+            if (partyData[monIndex].ev != NULL && GameOptions_EvsEnabled())
             {
                 SetMonData(&party[i], MON_DATA_HP_EV, &(partyData[monIndex].ev[0]));
                 SetMonData(&party[i], MON_DATA_ATK_EV, &(partyData[monIndex].ev[1]));
@@ -3098,6 +3110,7 @@ static void BattleStartClearSetData(void)
     gEffectBattler = 0;
     gBattlerAbility = 0;
     gBattleWeather = 0;
+    GameOptions_ClearChallengeGimmickBattleState();
     gHitMarker = 0;
 
     if (!(gBattleTypeFlags & BATTLE_TYPE_RECORDED))
@@ -3793,6 +3806,10 @@ static void DoBattleIntro(void)
                 statusesOpponentA = GetTrainerStartingStatusFromId(TRAINER_BATTLE_PARAM.opponentA);
                 if (TRAINER_BATTLE_PARAM.opponentB != 0xFFFF)
                     statusesOpponentB = GetTrainerStartingStatusFromId(TRAINER_BATTLE_PARAM.opponentB);
+                GameOptions_ApplyChallengeGimmicksForBattle(TRAINER_BATTLE_PARAM.opponentA,
+                                                            TRAINER_BATTLE_PARAM.opponentB,
+                                                            &statusesOpponentA,
+                                                            &statusesOpponentB);
             }
             STARTING_STATUS_DEFINITIONS(UNPACK_STARTING_STATUS_TO_BATTLE);
             gBattleMainFunc = TryDoEventsBeforeFirstTurn;

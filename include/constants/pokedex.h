@@ -1598,6 +1598,7 @@ enum KantoDexOrder
 
 #define KANTO_DEX_COUNT (KANTO_DEX_MEW + 1)
 #define HOENN_DEX_COUNT (HOENN_DEX_DEOXYS + 1)
+#define ELYSIAN_DEX_COUNT 496
 
 #define DECAGRAMS_IN_POUND             4536
 #define CM_PER_INCH                    2.54
@@ -1622,7 +1623,7 @@ enum KantoDexOrder
 enum
 {
     DEX_MODE_HOENN,
-    DEX_MODE_NEO_HOENN,
+    DEX_MODE_ELYSIAN,
     DEX_MODE_NATIONAL
 };
 

@@ -15,8 +15,14 @@
 #include "window.h"
 #include "gba/m4a_internal.h"
 #include "constants/rgb.h"
+#include "challenge_option_menu.h"
+#include "game_options.h"
+#include "event_data.h"
+#include "constants/flags.h"
 
 #define tMenuSelection data[0]
+#define tPage          data[7]
+#define tTipState      data[8]
 #define tTextSpeed data[1]
 #define tBattleSceneOff data[2]
 #define tBattleStyle data[3]
@@ -66,13 +72,28 @@ static u8 FrameType_ProcessInput(u8 selection);
 static void FrameType_DrawChoices(u8 selection);
 static u8 ButtonMode_ProcessInput(u8 selection);
 static void ButtonMode_DrawChoices(u8 selection);
-static void DrawHeaderText(void);
+static void DrawHeaderText(u8 page);
 static void DrawOptionMenuTexts(void);
 static void DrawBgWindowFrames(void);
+static void SwitchOptionMenuPage(u8 taskId, u8 newPage);
+static void Task_OptionMenuShowChallengeTip(u8 taskId);
+static void DrawStandardPageHint(void);
 
 EWRAM_DATA static bool8 sArrowPressed = FALSE;
+EWRAM_DATA static struct GameOptions sChallengeMenuOptions;
+
+enum
+{
+    PAGE_STANDARD,
+    PAGE_CHALLENGE,
+};
 
 static const u8 gText_Option[]             = _("OPTION");
+static const u8 gText_OptionLrChallenge[]  = _("L/R: CHALLENGE");
+static const u8 gText_ChallengeOptionsTip[] = _("Press the L or R Button to open\n"
+                                               "CHALLENGE settings.\p"
+                                               "Set difficulty and other rules\n"
+                                               "before your first rival battle!");
 static const u8 gText_TextSpeedSlow[]      = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}SLOW");
 static const u8 gText_TextSpeedMid[]       = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}MID");
 static const u8 gText_TextSpeedFast[]      = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}FAST");
@@ -225,7 +246,8 @@ void CB2_InitOptionMenu(void)
         break;
     case 6:
         PutWindowTilemap(WIN_HEADER);
-        DrawHeaderText();
+        DrawHeaderText(PAGE_STANDARD);
+        DrawStandardPageHint();
         gMain.state++;
         break;
     case 7:
@@ -235,6 +257,7 @@ void CB2_InitOptionMenu(void)
         PutWindowTilemap(WIN_OPTIONS);
         DrawOptionMenuTexts();
         gMain.state++;
+        break;
     case 9:
         DrawBgWindowFrames();
         gMain.state++;
@@ -244,6 +267,9 @@ void CB2_InitOptionMenu(void)
         u8 taskId = CreateTask(Task_OptionMenuFadeIn, 0);
 
         gTasks[taskId].tMenuSelection = 0;
+        gTasks[taskId].tPage = PAGE_STANDARD;
+        gTasks[taskId].tTipState = 0;
+        GameOptions_LoadMenuState(&sChallengeMenuOptions);
         gTasks[taskId].tTextSpeed = gSaveBlock2Ptr->optionsTextSpeed;
         gTasks[taskId].tBattleSceneOff = gSaveBlock2Ptr->optionsBattleSceneOff;
         gTasks[taskId].tBattleStyle = gSaveBlock2Ptr->optionsBattleStyle;
@@ -274,11 +300,102 @@ void CB2_InitOptionMenu(void)
 static void Task_OptionMenuFadeIn(u8 taskId)
 {
     if (!gPaletteFade.active)
-        gTasks[taskId].func = Task_OptionMenuProcessInput;
+    {
+        if (!FlagGet(FLAG_HEARD_CHALLENGE_OPTIONS_TIP))
+        {
+            FlagSet(FLAG_HEARD_CHALLENGE_OPTIONS_TIP);
+            gTasks[taskId].func = Task_OptionMenuShowChallengeTip;
+        }
+        else
+        {
+            gTasks[taskId].func = Task_OptionMenuProcessInput;
+        }
+    }
+}
+
+static void Task_OptionMenuShowChallengeTip(u8 taskId)
+{
+    switch (gTasks[taskId].tTipState)
+    {
+    case 0:
+        FillWindowPixelBuffer(WIN_OPTIONS, PIXEL_FILL(1));
+        AddTextPrinterParameterized(WIN_OPTIONS, FONT_NORMAL, gText_ChallengeOptionsTip, 8, 1, TEXT_SKIP_DRAW, NULL);
+        CopyWindowToVram(WIN_OPTIONS, COPYWIN_FULL);
+        gTasks[taskId].tTipState = 1;
+        break;
+    case 1:
+        if (JOY_NEW(A_BUTTON | B_BUTTON | L_BUTTON | R_BUTTON))
+        {
+            gTasks[taskId].tTipState = 0;
+            DrawOptionMenuTexts();
+            DrawStandardPageHint();
+            CopyWindowToVram(WIN_OPTIONS, COPYWIN_FULL);
+            gTasks[taskId].func = Task_OptionMenuProcessInput;
+        }
+        break;
+    }
 }
 
 static void Task_OptionMenuProcessInput(u8 taskId)
 {
+    if (JOY_NEW(L_BUTTON | R_BUTTON))
+    {
+        if (gTasks[taskId].tPage == PAGE_STANDARD)
+            SwitchOptionMenuPage(taskId, PAGE_CHALLENGE);
+        else
+            SwitchOptionMenuPage(taskId, PAGE_STANDARD);
+        return;
+    }
+
+    if (gTasks[taskId].tPage == PAGE_CHALLENGE)
+    {
+        u8 count = ChallengeOptionMenu_GetItemCount(&sChallengeMenuOptions);
+        u8 cancelIndex = count - 1;
+        bool8 difficultyLocked = GameOptions_DifficultyLocked();
+
+        if (JOY_NEW(A_BUTTON))
+        {
+            if (gTasks[taskId].tMenuSelection == cancelIndex)
+                gTasks[taskId].func = Task_OptionMenuSave;
+        }
+        else if (JOY_NEW(B_BUTTON))
+        {
+            gTasks[taskId].func = Task_OptionMenuSave;
+        }
+        else if (JOY_NEW(DPAD_UP))
+        {
+            if (gTasks[taskId].tMenuSelection > 0)
+                gTasks[taskId].tMenuSelection--;
+            else
+                gTasks[taskId].tMenuSelection = cancelIndex;
+            HighlightOptionMenuItem(gTasks[taskId].tMenuSelection);
+        }
+        else if (JOY_NEW(DPAD_DOWN))
+        {
+            if (gTasks[taskId].tMenuSelection < cancelIndex)
+                gTasks[taskId].tMenuSelection++;
+            else
+                gTasks[taskId].tMenuSelection = 0;
+            HighlightOptionMenuItem(gTasks[taskId].tMenuSelection);
+        }
+        else if (JOY_NEW(DPAD_LEFT | DPAD_RIGHT))
+        {
+            if (gTasks[taskId].tMenuSelection < cancelIndex)
+            {
+                ChallengeOptionMenu_ApplyLeftRight(&sChallengeMenuOptions, gTasks[taskId].tMenuSelection,
+                                                   difficultyLocked, JOY_NEW(DPAD_RIGHT));
+                if (gTasks[taskId].tMenuSelection == 0)
+                {
+                    u8 count = ChallengeOptionMenu_GetItemCount(&sChallengeMenuOptions);
+                    if (gTasks[taskId].tMenuSelection >= count - 1)
+                        gTasks[taskId].tMenuSelection = count - 2;
+                }
+                ChallengeOptionMenu_DrawAll(&sChallengeMenuOptions, gTasks[taskId].tMenuSelection, difficultyLocked);
+            }
+        }
+        return;
+    }
+
     if (JOY_NEW(A_BUTTON))
     {
         if (gTasks[taskId].tMenuSelection == MENUITEM_CANCEL)
@@ -372,6 +489,7 @@ static void Task_OptionMenuSave(u8 taskId)
     gSaveBlock2Ptr->optionsSound = gTasks[taskId].tSound;
     gSaveBlock2Ptr->optionsButtonMode = gTasks[taskId].tButtonMode;
     gSaveBlock2Ptr->optionsWindowFrameType = gTasks[taskId].tWindowFrameType;
+    GameOptions_SaveMenuState(&sChallengeMenuOptions);
 
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
     gTasks[taskId].func = Task_OptionMenuFadeOut;
@@ -631,11 +749,44 @@ static void ButtonMode_DrawChoices(u8 selection)
     DrawOptionMenuChoice(gText_ButtonTypeLEqualsA, GetStringRightAlignXOffset(FONT_NORMAL, gText_ButtonTypeLEqualsA, 198), YPOS_BUTTONMODE, styles[2]);
 }
 
-static void DrawHeaderText(void)
+static void DrawHeaderText(u8 page)
 {
+    const u8 *header = (page == PAGE_CHALLENGE) ? ChallengeOptionMenu_GetHeaderText() : gText_Option;
+
     FillWindowPixelBuffer(WIN_HEADER, PIXEL_FILL(1));
-    AddTextPrinterParameterized(WIN_HEADER, FONT_NORMAL, gText_Option, 8, 1, TEXT_SKIP_DRAW, NULL);
+    AddTextPrinterParameterized(WIN_HEADER, FONT_NORMAL, header, 8, 1, TEXT_SKIP_DRAW, NULL);
+    if (page == PAGE_STANDARD)
+        AddTextPrinterParameterized(WIN_HEADER, FONT_NORMAL, ChallengeOptionMenu_GetStandardPageHintText(), 120, 1, TEXT_SKIP_DRAW, NULL);
+    else
+        AddTextPrinterParameterized(WIN_HEADER, FONT_NORMAL, gText_OptionLrChallenge, 120, 1, TEXT_SKIP_DRAW, NULL);
     CopyWindowToVram(WIN_HEADER, COPYWIN_FULL);
+}
+
+static void DrawStandardPageHint(void)
+{
+    AddTextPrinterParameterized(WIN_OPTIONS, FONT_NORMAL, gText_OptionLrChallenge, 8, 113, TEXT_SKIP_DRAW, NULL);
+}
+
+static void SwitchOptionMenuPage(u8 taskId, u8 newPage)
+{
+    gTasks[taskId].tPage = newPage;
+    gTasks[taskId].tMenuSelection = 0;
+    DrawHeaderText(newPage);
+    if (newPage == PAGE_CHALLENGE)
+        ChallengeOptionMenu_DrawAll(&sChallengeMenuOptions, 0, GameOptions_DifficultyLocked());
+    else
+    {
+        DrawOptionMenuTexts();
+        DrawStandardPageHint();
+        TextSpeed_DrawChoices(gTasks[taskId].tTextSpeed);
+        BattleScene_DrawChoices(gTasks[taskId].tBattleSceneOff);
+        BattleStyle_DrawChoices(gTasks[taskId].tBattleStyle);
+        Sound_DrawChoices(gTasks[taskId].tSound);
+        ButtonMode_DrawChoices(gTasks[taskId].tButtonMode);
+        FrameType_DrawChoices(gTasks[taskId].tWindowFrameType);
+    }
+    HighlightOptionMenuItem(0);
+    PlaySE(SE_SELECT);
 }
 
 static void DrawOptionMenuTexts(void)

@@ -950,7 +950,7 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
     #if P_UPDATED_ABILITIES >= GEN_4
-        .abilities = { ABILITY_RUN_AWAY, ABILITY_STRONG_JAW, ABILITY_MOXIE },
+        .abilities = { ABILITY_CUTE_CHARM, ABILITY_ABILITY_MOXIE, ABILITY_STRONG_JAW },
     #else
         .abilities = { ABILITY_RUN_AWAY, ABILITY_NONE, ABILITY_RATTLED },
     #endif
@@ -1023,7 +1023,7 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
     #if P_UPDATED_ABILITIES >= GEN_4
-        .abilities = { ABILITY_INTIMIDATE, ABILITY_STRONG_JAW, ABILITY_MOXIE },
+        .abilities = { ABILITY_INTIMIDATE, ABILITY_ABILITY_MOXIE, ABILITY_STRONG_JAW },
     #else
         .abilities = { ABILITY_INTIMIDATE, ABILITY_NONE, ABILITY_MOXIE },
     #endif
@@ -1098,7 +1098,7 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
-        .abilities = { ABILITY_INTIMIDATE, ABILITY_STRONG_JAW, ABILITY_MOXIE },
+        .abilities = { ABILITY_INTIMIDATE, ABILITY_ABILITY_MOXIE, ABILITY_MIGHTY_JAW },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Brawyena"),
         .cryId = CRY_MIGHTYENA,
@@ -1169,7 +1169,7 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
-        .abilities = { ABILITY_MAJESTIC, ABILITY_STRONG_JAW, ABILITY_MOXIE },
+        .abilities = { ABILITY_MAJESTIC, ABILITY_MOXIE, ABILITY_MIGHTY_JAW },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Empyrena"),
         .cryId = CRY_MIGHTYENA,

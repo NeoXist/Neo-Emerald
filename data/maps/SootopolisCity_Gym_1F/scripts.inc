@@ -80,11 +80,11 @@ SootopolisCity_Gym_1F_Movement_FallThroughIce:
 	step_end
 
 SootopolisCity_Gym_1F_EventScript_Juan::
-	trainerbattle_single TRAINER_JUAN_1, SootopolisCity_Gym_1F_Text_JuanIntro, SootopolisCity_Gym_1F_Text_JuanDefeat, SootopolisCity_Gym_1F_EventScript_JuanDefeated, NO_MUSIC
+	trainerbattle_single TRAINER_JUAN_1, SootopolisCity_Gym_1F_Text_ZinniaIntro, SootopolisCity_Gym_1F_Text_ZinniaDefeat, SootopolisCity_Gym_1F_EventScript_JuanDefeated, NO_MUSIC
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, SootopolisCity_Gym_1F_EventScript_JuanRematch
-	goto_if_unset FLAG_RECEIVED_TM_WATER_PULSE, SootopolisCity_Gym_1F_EventScript_GiveWaterPulse2
-	goto_if_unset FLAG_BADGE06_GET, SootopolisCity_Gym_1F_EventScript_GoGetFortreeBadge
+	goto_if_unset FLAG_RECEIVED_TM_WATER_PULSE, SootopolisCity_Gym_1F_EventScript_GiveDragonClaw2
+	goto_if_unset FLAG_BADGE07_GET, SootopolisCity_Gym_1F_EventScript_GoGetMossdeepBadge
 	msgbox SootopolisCity_Gym_1F_Text_JuanPostBattle, MSGBOX_DEFAULT
 	release
 	end
@@ -103,11 +103,11 @@ SootopolisCity_Gym_1F_EventScript_JuanDefeated::
 	clearflag FLAG_HIDE_SOOTOPOLIS_CITY_MAN_1
 	setvar VAR_0x8008, 8
 	call Common_EventScript_SetGymTrainers
-	call SootopolisCity_Gym_1F_EventScript_GiveWaterPulse
+	call SootopolisCity_Gym_1F_EventScript_GiveDragonClaw
 	closemessage
 	delay 30
 	playfanfare MUS_REGISTER_MATCH_CALL
-	msgbox SootopolisCity_Gym_1F_Text_RegisteredJuan, MSGBOX_DEFAULT
+	msgbox SootopolisCity_Gym_1F_Text_RegisteredZinnia, MSGBOX_DEFAULT
 	waitfanfare
 	closemessage
 	delay 30
@@ -115,23 +115,23 @@ SootopolisCity_Gym_1F_EventScript_JuanDefeated::
 	release
 	end
 
-SootopolisCity_Gym_1F_EventScript_GiveWaterPulse::
-	giveitem ITEM_TM_WATER_PULSE
+SootopolisCity_Gym_1F_EventScript_GiveDragonClaw::
+	giveitem ITEM_TM_DRAGON_CLAW
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
-	msgbox SootopolisCity_Gym_1F_Text_ExplainWaterPulse, MSGBOX_DEFAULT
+	msgbox SootopolisCity_Gym_1F_Text_ExplainDragonClaw, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_TM_WATER_PULSE
 	return
 
-SootopolisCity_Gym_1F_EventScript_GiveWaterPulse2::
-	giveitem ITEM_TM_WATER_PULSE
+SootopolisCity_Gym_1F_EventScript_GiveDragonClaw2::
+	giveitem ITEM_TM_DRAGON_CLAW
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	msgbox SootopolisCity_Gym_1F_Text_ExplainWaterPulse, MSGBOX_DEFAULT
+	msgbox SootopolisCity_Gym_1F_Text_ExplainDragonClaw, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_TM_WATER_PULSE
 	release
 	end
 
-SootopolisCity_Gym_1F_EventScript_GoGetFortreeBadge::
-	msgbox SootopolisCity_Gym_1F_Text_GoGetFortreeBadge, MSGBOX_DEFAULT
+SootopolisCity_Gym_1F_EventScript_GoGetMossdeepBadge::
+	msgbox SootopolisCity_Gym_1F_Text_GoGetMossdeepBadge, MSGBOX_DEFAULT
 	release
 	end
 
@@ -316,4 +316,29 @@ SootopolisCity_Gym_1F_Text_JuanRematchNeedTwoMons:
 	.string "You have with you but one POKéMON.\p"
 	.string "I wish that you would return with\n"
 	.string "two, perhaps more, POKéMON, please.$"
+
+SootopolisCity_Gym_1F_Text_ZinniaIntro:
+	.string "So you've made it all the way here.\n"
+	.string "I'm ZINNIA, SOOTOPOLIS GYM LEADER.\p"
+	.string "My DRAGON-type POKéMON have weathered\n"
+	.string "storms since ancient times.\p"
+	.string "Show me the strength of your bond!$"
+
+SootopolisCity_Gym_1F_Text_ZinniaDefeat:
+	.string "Incredible… You've earned this\n"
+	.string "BADGE and TM fair and square.$"
+
+SootopolisCity_Gym_1F_Text_ExplainDragonClaw:
+	.string "That TM02 contains DRAGON CLAW.\p"
+	.string "A fierce DRAGON-type attack that\n"
+	.string "cuts through the opposition!$"
+
+SootopolisCity_Gym_1F_Text_RegisteredZinnia:
+	.string "Registered GYM LEADER ZINNIA\n"
+	.string "in the POKéNAV.$"
+
+SootopolisCity_Gym_1F_Text_GoGetMossdeepBadge:
+	.string "You need more experience.\p"
+	.string "Defeat the GYM LEADER in MOSSDEEP ISLE\n"
+	.string "before challenging me.$"
 

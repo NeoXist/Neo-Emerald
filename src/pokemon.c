@@ -48,6 +48,7 @@
 #include "sound.h"
 #include "string_util.h"
 #include "strings.h"
+#include "data/pokemon/pokedex_orders.h"
 #include "task.h"
 #include "test_runner.h"
 #include "text.h"
@@ -5228,6 +5229,66 @@ enum HoennDexOrder NationalToHoennOrder(enum NationalDexOrder nationalNum)
     return hoennNum + 1;
 }
 
+u16 NationalToElysianOrder(u16 nationalNum)
+{
+    u16 species = NationalPokedexNumToSpecies(nationalNum);
+
+    if (!species)
+        return 0;
+
+    return SpeciesToElysianOrder(species);
+}
+
+u16 SpeciesToElysianOrder(u16 species)
+{
+    u16 i;
+
+    species = SanitizeSpeciesId(species);
+    if (!species)
+        return 0;
+
+    for (i = 0; i < ARRAY_COUNT(gPokedexOrder_Elysian); i++)
+    {
+        if (gPokedexOrder_Elysian[i] == species)
+            return i + 1;
+    }
+
+    return 0;
+}
+
+u16 ElysianOrderToSpecies(u16 elysianNum)
+{
+    if (!elysianNum || elysianNum > ARRAY_COUNT(gPokedexOrder_Elysian))
+        return SPECIES_NONE;
+
+    return gPokedexOrder_Elysian[elysianNum - 1];
+}
+
+u16 GetElysianPokedexCount(u8 caseID)
+{
+    u16 count = 0;
+    u16 i;
+
+    for (i = 0; i < ARRAY_COUNT(gPokedexOrder_Elysian); i++)
+    {
+        enum NationalDexOrder nationalNum = SpeciesToNationalPokedexNum(gPokedexOrder_Elysian[i]);
+
+        switch (caseID)
+        {
+        case FLAG_GET_SEEN:
+            if (GetSetPokedexFlag(nationalNum, FLAG_GET_SEEN))
+                count++;
+            break;
+        case FLAG_GET_CAUGHT:
+            if (GetSetPokedexFlag(nationalNum, FLAG_GET_CAUGHT))
+                count++;
+            break;
+        }
+    }
+
+    return count;
+}
+
 enum NationalDexOrder SpeciesToNationalPokedexNum(u16 species)
 {
     species = SanitizeSpeciesId(species);
@@ -5725,9 +5786,10 @@ u16 SpeciesToPokedexNum(u16 species)
     }
     else
     {
-        species = SpeciesToRegionalPokedexNum(species);
-        if (species <= REGIONAL_DEX_COUNT)
-            return species;
+        u16 elysianNum = SpeciesToElysianOrder(species);
+
+        if (elysianNum != 0 && elysianNum <= ELYSIAN_DEX_COUNT)
+            return elysianNum;
         return 0xFFFF;
     }
 }
@@ -5736,7 +5798,7 @@ bool32 IsSpeciesInRegionalDex(u16 species)
 {
     if (IS_FRLG)
         return IsSpeciesInKantoDex(species);
-    return IsSpeciesInHoennDex(species);
+    return SpeciesToElysianOrder(species) != 0;
 }
 
 bool32 IsSpeciesInKantoDex(u16 species)

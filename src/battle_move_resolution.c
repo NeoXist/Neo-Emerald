@@ -5,6 +5,7 @@
 #include "battle_ai_util.h"
 #include "battle_util.h"
 #include "battle_move_resolution.h"
+#include "constants/challenge_gimmicks.h"
 #include "battle_scripts.h"
 #include "battle_z_move.h"
 #include "item.h"
@@ -1043,6 +1044,11 @@ static enum CancelerResult CancelerWeatherPrimal(struct BattleContext *ctx)
         else if (moveType == TYPE_WATER && gBattleWeather & B_WEATHER_SUN_PRIMAL)
         {
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_PRIMAL_WEATHER_EVAPORATED_IN_SUN;
+            result = CANCELER_RESULT_FAILURE;
+        }
+        else if (moveType == TYPE_GRASS && gChallengeGimmickRuthlessSandstorm)
+        {
+            gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_PRIMAL_WEATHER_FIZZLED_BY_RAIN;
             result = CANCELER_RESULT_FAILURE;
         }
         if (result == CANCELER_RESULT_FAILURE)

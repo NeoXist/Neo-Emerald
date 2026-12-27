@@ -5861,10 +5861,10 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
     {
         .baseHP        = 60,
         .baseAttack    = 50,
-        .baseDefense   = 97,
+        .baseDefense   = 92,
         .baseSpeed     = 101,
         .baseSpAttack  = 105,
-        .baseSpDefense = 97,
+        .baseSpDefense = 92,
         .types = MON_TYPES(TYPE_ELECTRIC, TYPE_GHOST),
         .catchRate = 45,
         .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 154 : 132,
@@ -5942,10 +5942,10 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
     {
         .baseHP        = 60,
         .baseAttack    = 65,
-        .baseDefense   = 107,
+        .baseDefense   = 112,
         .baseSpeed     = 86,
-        .baseSpAttack  = 115,
-        .baseSpDefense = 107,
+        .baseSpAttack  = 105,
+        .baseSpDefense = 112,
     #if P_UPDATED_TYPES >= GEN_5
         .types = MON_TYPES(TYPE_ELECTRIC, TYPE_FIRE),
     #else
@@ -6017,10 +6017,10 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
     {
         .baseHP        = 60,
         .baseAttack    = 65,
-        .baseDefense   = 107,
+        .baseDefense   = 112,
         .baseSpeed     = 86,
-        .baseSpAttack  = 115,
-        .baseSpDefense = 107,
+        .baseSpAttack  = 105,
+        .baseSpDefense = 112,
     #if P_UPDATED_TYPES >= GEN_5
         .types = MON_TYPES(TYPE_ELECTRIC, TYPE_WATER),
     #else
@@ -6093,10 +6093,10 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
     {
         .baseHP        = 60,
         .baseAttack    = 65,
-        .baseDefense   = 107,
+        .baseDefense   = 112,
         .baseSpeed     = 86,
-        .baseSpAttack  = 115,
-        .baseSpDefense = 107,
+        .baseSpAttack  = 105,
+        .baseSpDefense = 112,
     #if P_UPDATED_TYPES >= GEN_5
         .types = MON_TYPES(TYPE_ELECTRIC, TYPE_ICE),
     #else
@@ -6167,10 +6167,10 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
     {
         .baseHP        = 60,
         .baseAttack    = 65,
-        .baseDefense   = 107,
+        .baseDefense   = 112,
         .baseSpeed     = 86,
-        .baseSpAttack  = 115,
-        .baseSpDefense = 107,
+        .baseSpAttack  = 105,
+        .baseSpDefense = 112,
     #if P_UPDATED_TYPES >= GEN_5
         .types = MON_TYPES(TYPE_ELECTRIC, TYPE_FLYING),
     #else
@@ -6266,10 +6266,10 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
     {
         .baseHP        = 60,
         .baseAttack    = 65,
-        .baseDefense   = 107,
+        .baseDefense   = 112,
         .baseSpeed     = 86,
-        .baseSpAttack  = 115,
-        .baseSpDefense = 107,
+        .baseSpAttack  = 105,
+        .baseSpDefense = 112,
     #if P_UPDATED_TYPES >= GEN_5
         .types = MON_TYPES(TYPE_ELECTRIC, TYPE_GRASS),
     #else

@@ -130,6 +130,10 @@ LittlerootTown_ProfessorBirchsLab_EventScript_GoSeeRival::
 
 LittlerootTown_ProfessorBirchsLab_EventScript_AgreeToSeeRival::
 	msgbox LittlerootTown_ProfessorBirchsLab_Text_GetRivalToTeachYou, MSGBOX_DEFAULT
+	goto_if_set FLAG_BIRCH_CHALLENGE_OPTIONS_TIP, LittlerootTown_ProfessorBirchsLab_EventScript_AgreeToSeeRivalNoTip
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_ChallengeOptionsTip, MSGBOX_DEFAULT
+	setflag FLAG_BIRCH_CHALLENGE_OPTIONS_TIP
+LittlerootTown_ProfessorBirchsLab_EventScript_AgreeToSeeRivalNoTip::
 	clearflag FLAG_HIDE_ROUTE_101_BOY
 	setvar VAR_BIRCH_LAB_STATE, 3
 	releaseall
@@ -714,6 +718,14 @@ LittlerootTown_ProfessorBirchsLab_Text_GetRivalToTeachYou:
 	.string "{RIVAL} should be happy, too.\p"
 	.string "Get {RIVAL} to teach you what it\n"
 	.string "means to be a TRAINER.$"
+
+LittlerootTown_ProfessorBirchsLab_Text_ChallengeOptionsTip:
+	.string "PROF. BIRCH: Oh, and if you open the\n"
+	.string "OPTION menu, press L or R to reach\l"
+	.string "CHALLENGE settings.\p"
+	.string "You can pick your difficulty and\n"
+	.string "other rules before you battle\l"
+	.string "{RIVAL}!$"
 
 LittlerootTown_ProfessorBirchsLab_Text_DontBeThatWay:
 	.string "PROF. BIRCH: Oh, don't be that way.\n"
